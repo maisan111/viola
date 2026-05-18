@@ -1,0 +1,384 @@
+﻿{
+  "nav": {
+    "home": "HOME",
+    "about": "ABOUT",
+    "services": "SERVICES",
+    "equipment": "EQUIPMENT",
+    "contact": "CONTACT"
+  },
+  "hero": {
+    "scroll": "Scroll",
+    "slide1": {
+      "pretitle": "Established 2026 - Damascus",
+      "titlePart1": "Art",
+      "titlePart2": "Studio",
+      "subtitle": "Martini Viola delivers premier audio solutions, for a pure acoustic experience.",
+      "cta": "Book Your Session",
+      "secondaryCta": "Our Services"
+    },
+    "slide2": {
+      "pretitle": "Music Production",
+      "titlePart1": "From Concept",
+      "titlePart2": "To Stage",
+      "subtitle": "We transform your artistic vision into reality with cutting-edge technology",
+      "cta": "Start Your Project",
+      "secondaryCta": "View Our Work"
+    },
+    "slide3": {
+      "pretitle": "Digital Marketing",
+      "titlePart1": "Let The World",
+      "titlePart2": "Hear You",
+      "subtitle": "Tailored campaigns, social media management, and talent scouting.",
+      "cta": "Get In Touch",
+      "secondaryCta": "Learn More"
+    }
+  },
+  "about": {
+    "pretitle": "Est. 2026 — Damascus",
+    "titlePart1": "The Art of",
+    "titlePart2": "Pure Sound",
+    "desc1": "Where heritage meets modern engineering. We don't just record audio we capture the soul of every performance in its most authentic form.",
+    "desc2": "From high-fidelity recording to global distribution, our studio provides a complete ecosystem for artists who refuse to compromise on quality.",
+    "cta": "Read More",
+    "features": {
+      "premium": "Premium Acoustics",
+      "analog": "Analog & Digital",
+      "mastering": "Mastering Suite",
+      "distribution": "Global Distribution"
+    }
+  },
+"services": {
+    "pretitle": "Our Expertise",
+    "titlePart1": "High-End",
+    "titlePart2": "Solutions",
+    "explore": "Explore Service",
+    "ctaTitle": "Ready to elevate your sound?",
+    "ctaDesc": "Let's discuss your project and create something extraordinary together.",
+    "btnStart": "Start Your Project",
+    "btnDetails": "View Details",
+    "items": {
+      "01": { "title": "Audio and Music Services", "cat": "Audio & Music" },
+      "02": { "title": "Artistic and Visual Production", "cat": "Production" },
+      "03": { "title": "Digital Marketing & Advertising", "cat": "Marketing" },
+      "04": { "title": "Talent Support and Development", "cat": "Talents" }
+    }
+  },
+  "contact": {
+    "left": {
+      "pretitle": "Contact Us",
+      "title": "Let's create something iconic together.",
+      "desc": "\"Reach out for premium audio production. We craft every project with cinematic depth and an elegant, refined sensibility.\""
+    },
+    "info": {
+      "locationLabel": "Location",
+      "location": "Damascus, Syria",
+      "emailLabel": "Email",
+      "phoneLabel": "Phone"
+    },
+    "right": {
+      "pretitle": "Send a message",
+      "title": "Book your next session.",
+      "desc": "\"Share your vision, and we’ll respond within one business day with a bespoke creative strategy.\""
+    },
+    "form": {
+      "nameLabel": "Name",
+      "namePlaceholder": "Your name",
+      "emailLabel": "Email",
+      "messageLabel": "Message",
+      "messagePlaceholder": "Tell us about your project",
+      "submitBtn": "Send request"
+    }
+  },
+  "footer": {
+    "aboutText": "Premium Sound Studio. Elevating audio recording, intellectual production, and artistic vision to a global scale.",
+    "whatsappBtn": "Whatsapp Chat",
+    "rights": "All Rights Reserved.",
+    "titles": {
+      "navigation": "Navigation",
+      "contact": "Contact",
+      "follow": "Follow Us"
+    },
+    "nav": {
+      "home": "HOME",
+      "about": "ABOUT",
+      "services": "SERVICES",
+      "equipment": "EQUIPMENT",
+      "contact": "CONTACT"
+    },
+    "contactInfo": {
+      "location": "Damascus, Syria"
+    }
+  },
+ "studioAbout": {
+    "hero": {
+      "pretitle": "Established 2026 - Damascus",
+      "desc": "Martini Viola is a premier audio engineering company specializing in high sound solutions. We blend classic audio heritage with modern digital innovations to deliver a pure, acoustic experience.",
+      "scroll": "Scroll"
+    },
+    "vision": {
+      "pretitle": "The Vision",
+      "titlePart1": "Innovating a",
+      "titlePart2": "performance standard",
+      "desc": "To be the premier and inspiring destination for sound purity, and to create a future where every work is recorded to the highest standards of accuracy and technical professionalism."
+    },
+    "mission": {
+      "pretitle": "The Mission",
+      "titlePart1": "Enhancing",
+      "titlePart2": "vocal performance",
+      "desc": "We are committed to providing artists with the best audio processing environment and the latest technologies, to ensure their work is produced with precision and professional quality."
+    },
+    "values": {
+      "pretitle": "What We Stand For",
+      "titlePart1": "Our Core",
+      "titlePart2": "Values",
+      "items": [
+        {
+          "title": "Excellence",
+          "desc": "We do not settle for traditional standards, but rather strive to provide the highest levels of sound purity in every project we oversee."
+        },
+        {
+          "title": "Accuracy",
+          "desc": "We pay attention to the smallest details of sound, and we fine-tune our equipment to capture the true tone of the performance with perfect clarity."
+        },
+        {
+          "title": "Passion",
+          "desc": "We handle every project with the utmost responsibility to ensure the delivery of a complete work that meets the required specifications."
+        },
+        {
+          "title": "Innovation",
+          "desc": "We follow modern methods in sound engineering that combine processing quality with the speed of digital production tools."
+        }
+      ]
+    },
+    "cta": {
+      "titlePart1": "Ready To",
+      "titlePart2": "Record",
+      "desc": "Begin your journey toward sonic excellence.",
+      "btn": "Start Your Session"
+    }
+  },
+  "studioServices": {
+    "label": "Boutique Services",
+    "hero": {
+      "pretitle": "Professional Audio Services",
+      "titlePart1": "Sound",
+      "titlePart2": "Reimagined",
+      "desc": "A new dimension of audio production crafted for modern sound engineering.",
+      "scroll": "Scroll"
+    },
+    "items": [
+      {
+        "title": "Audio and Music Services",
+        "desc": "High-quality recording, dubbing, and music production and distribution.",
+        "features": [
+          "Meaningful Audio Recording",
+          "Dubbing with the Latest Equipment",
+          "Musical Production and Distribution"
+        ]
+      },
+      {
+        "title": "Artistic and Visual Production",
+        "desc": "Production of artistic works and music videos using the latest equipment.",
+        "features": [
+          "Complete Artistic Production",
+          "Music Video Shooting",
+          "Latest Filming Equipment"
+        ]
+      },
+      {
+        "title": "Digital Marketing and Advertising Management",
+        "desc": "Innovative advertising campaigns and comprehensive management of social media platforms.",
+        "features": [
+          "Digital Promotion and Support",
+          "Social Media Account Management",
+          "Innovative Advertising Campaigns"
+        ]
+      },
+      {
+        "title": "Talent Support and Development",
+        "desc": "Discovering and Nurturing Young Artistic Talents.",
+        "features": [
+          "Nurturing New Talents",
+          "Fair Contracts for All",
+          "Technical Guidance and Support"
+        ]
+      }
+    ],
+    "cta": {
+      "title": "Ready To Create?",
+      "btn": "Contact Us Now"
+    }
+  },
+  "studioGear": {
+    "categories": {
+      "preamp": "Preamp",
+      "monitors": "Studio Monitors",
+      "microphones": "Microphones",
+      "headphones": "Headphones",
+      "controlMix": "Control and Mix"
+    },
+    "ui": {
+      "categoryLabel": "Category",
+      "sectionOverview": "Overview & Character",
+      "sectionFeatures": "Key Features",
+      "sectionSpecs": "Technical Specs"
+    },
+    "specKeys": {
+      "type": "Type",
+      "driver": "Driver",
+      "frequency": "Frequency Response",
+      "cabinet": "Cabinet",
+      "tweeter": "Tweeter",
+      "woofer": "Woofer",
+      "amplification": "Amplification",
+      "driverType": "Driver Type",
+      "inputs": "Inputs",
+      "patterns": "Polar Patterns",
+      "pattern": "Polar Pattern",
+      "pad": "Pad Switch",
+      "selfNoise": "Self Noise",
+      "tube": "Vacuum Tube",
+      "powerSupply": "Power Supply",
+      "connector": "Connector Type",
+      "shielding": "Shielding",
+      "impedance": "Impedance",
+      "cable": "Cable Type",
+      "outputs": "Outputs",
+      "channels": "Channels",
+      "buses": "Buses",
+      "eq": "Equalizer",
+      "gain": "Gain Range",
+      "phantomPower": "Phantom Power",
+      "preamp": "Preamplifier",
+      "compressor": "Compressor Type",
+      "controls": "Controls",
+      "response": "Dynamic Response"
+    },
+    "items": [
+      {
+        "overview": "Precision studio monitor offering neutral sound reproduction and excellent imaging.",
+        "soundCharacter": "Extremely flat, accurate, and detailed frequency response.",
+        "features": ["High precision waveguide", "Acoustical controls for room EQ", "Low harmonic distortion", "Professional reference grade"]
+      },
+      {
+        "overview": "Industry-standard nearfield monitor known for its proprietary ribbon tweeter technology.",
+        "soundCharacter": "Crisp highs, punchy mids, and tight low-end definition.",
+        "features": ["Extended high-frequency response", "Front-panel bass reflex ports", "Room adaptation shelving filters", "Broad sweet spot"]
+      },
+      {
+        "overview": "Premium bi-amplified nearfield studio reference monitor with Dual Concentric driver.",
+        "soundCharacter": "Phase-coherent, warm, and exceptionally musical imaging.",
+        "features": ["Point source phase alignment", "Front-firing bass port", "Titanium tweeter with Tulip Waveguide", "Dedicated input trim"]
+      },
+      {
+        "overview": "Reliable desktop and studio monitor offering great value and solid acoustic performance.",
+        "soundCharacter": "Balanced, punchy, and clear for everyday tracking.",
+        "features": ["Optimized rear port", "High-temp voice coil", "Acoustic Space Control", "Excellent translation"]
+      },
+      {
+        "overview": "The industry-standard large-diaphragm condenser microphone for professional studios.",
+        "soundCharacter": "Warm, rich, and naturally balanced with a slight midrange presence.",
+        "features": ["Dual-diaphragm capsule", "Classic vocal microphone", "Excellent signal-to-noise ratio", "Switchable low-frequency roll-off"]
+      },
+      {
+        "overview": "Transformerless large-diaphragm condenser offering pristine clarity and extremely low noise.",
+        "soundCharacter": "Modern, bright, transparent with deep bass response.",
+        "features": ["Transformerless circuitry", "Based on U87 capsule design", "High SPL handling", "Perfect for voiceovers & broadcasting"]
+      },
+      {
+        "overview": "High-end tube condenser microphone delivering vintage character and smooth saturation.",
+        "soundCharacter": "Silky highs, lush midrange, and vintage analog warmth.",
+        "features": ["Hand-selected vacuum tube", "Variable polar patterns", "Custom-wound transformer", "Harmonically rich capture"]
+      },
+      {
+        "overview": "Professional large-diaphragm condenser mic designed as a cost-effective alternative to the C414.",
+        "soundCharacter": "Detailed, upfront, with a slight high-frequency lift.",
+        "features": ["C414 family capsule", "Integrated suspension", "High dynamic range", "Bass-cut filter"]
+      },
+      {
+        "overview": "Studio condenser microphone explicitly selected for tracking orchestral and acoustic strings.",
+        "soundCharacter": "Flat, open, and responsive to acoustic nuances.",
+        "features": ["Ideal for acoustic instruments", "Ultra-low noise transformerless FET", "LED indicates phantom power", "Rugged construction"]
+      },
+      {
+        "overview": "Dynamic broadcast-style microphone tailored for vocal presence and noise rejection.",
+        "soundCharacter": "Smooth, flat, wide-range, with classic broadcast depth.",
+        "features": ["Bass roll-off controls", "Mid-range emphasis (presence boost)", "Internal air suspension shock isolation", "Highly effective pop filter"]
+      },
+      {
+        "overview": "Reference-class studio headphones designed for critical listening, mixing, and mastering.",
+        "soundCharacter": "Analytical, spacious, transparent, and accurate.",
+        "features": ["Exceptional spatial reproduction", "Robust spring steel headband", "Soft velour ear pads", "Handcrafted in Germany"]
+      },
+      {
+        "overview": "Professional over-ear studio headphones delivering legendary AKG sound quality.",
+        "soundCharacter": "Natural, uncolored, and highly detailed.",
+        "features": ["Patented Varimotion diaphragms", "Self-adjusting headband", "Excellent wearing comfort", "Accurate signal transfer"]
+      },
+      {
+        "overview": "High-end monitor controller ensuring a pristine audio path between interface and monitors.",
+        "soundCharacter": "Completely transparent, analog precision.",
+        "features": ["Active analog volume control", "Talkback functionality", "Crossfeed control for headphones", "Subwoofer management"]
+      },
+      {
+        "overview": "Massive 64-channel professional mixing console for ultimate analog summing and routing control.",
+        "soundCharacter": "Huge analog headroom, punchy, and incredibly musical.",
+        "features": ["Premium analog summing", "Motorized faders capability", "Extensive metering bridge", "Studio centerpiece design"]
+      },
+      {
+        "overview": "High-end dual-channel tube microphone preamp combining clarity and analog warmth.",
+        "soundCharacter": "Warm, open, detailed with subtle tube saturation.",
+        "features": ["Class-A tube hybrid design", "Flair enhancement circuit", "Low noise floor", "High headroom"]
+      },
+      {
+        "overview": "Legendary all-tube preamp known for its rich vintage tone and musical saturation.",
+        "soundCharacter": "Vintage, warm, thick with harmonic coloration.",
+        "features": ["Classic 610 circuit", "Smooth saturation control", "Instrument DI input", "Studio-grade analog tone"]
+      },
+      {
+        "overview": "Optical compression module used in classic units like LA-2A and LA-610.",
+        "soundCharacter": "Very smooth, slow, musical compression.",
+        "features": ["Light-based gain reduction", "Smooth attack and release", "Transparent dynamic control", "Vintage compression behavior"]
+      },
+      {
+        "overview": "Complete analog channel strip combining the 610 preamp and T4 optical compressor.",
+        "soundCharacter": "Warm, rich, controlled with classic analog vibe.",
+        "features": ["Preamp + compressor in one unit", "Vintage analog workflow", "Gain staging control", "Perfect for vocal chains"]
+      },
+      {
+        "overview": "Clean and transparent microphone preamp with classic MIDAS console sound.",
+        "soundCharacter": "Neutral, clean, very low coloration.",
+        "features": ["Low noise design", "High headroom", "Reliable performance", "Compact size"]
+      },
+      {
+        "overview": "Classic tube optical compressor inspired by the legendary LA-2A design.",
+        "soundCharacter": "Smooth, warm, and musical compression.",
+        "features": ["All-tube circuit", "Simple 2-knob control", "Vintage compression response", "Ideal for vocals and bass"]
+      }
+    ]
+  },
+  "contactSection": {
+    "badge": "Connect With Us",
+    "title": {
+      "line1": "Record your next",
+      "line2": "Project"
+    },
+    "description": "Whether you need to record a single track or arrange a full album, we provides the space and expertise you need.",
+    "whatsappButton": "Quick Chat on WhatsApp",
+    "details": {
+      "phone": {
+        "label": "Call Us",
+        "subValue": "Sun-Thu from 11am to 6pm"
+      },
+      "email": {
+        "label": "Email Us",
+        "subValue": "We reply within 24 hours"
+      },
+      "address": {
+        "label": "Visit Us",
+        "value": "Damascus, Syria",
+        "subValue": "Damascus, Jaramana"
+      }
+    }
+  }
+}
