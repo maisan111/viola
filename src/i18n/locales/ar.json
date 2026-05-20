@@ -20,7 +20,7 @@
       "pretitle": "الإنتاج الموسيقي",
       "titlePart1": "من الفكرة",
       "titlePart2": "إلى المسرح",
-      "subtitle": "نحول رؤيتك الفنية والجمالية إلى واقع ملموس باستخدام أحدث التقنيات العالمية.",
+      "subtitle": "نحول رؤيتك الفنية والجمالية إلى واقع ملموس باستخدام أحدث التقنيات .",
       "cta": "ابدأ مشروعك",
       "secondaryCta": "استعرض أعمالنا"
     },
@@ -151,8 +151,8 @@
       ]
     },
     "cta": {
-      "titlePart1": "هل أنت جاهز لـ",
-      "titlePart2": "التسجيل",
+      "titlePart1": "هل أنت جاهز",
+      "titlePart2": "للتسجيل؟",
       "desc": "ابدأ رحلتك الفريدة الآن نحو التميز والنقاء الصوتي الفاخر.",
       "btn": "ابدأ جلستك الإبداعية"
     }
@@ -211,11 +211,11 @@
   },
   "studioGear": {
     "categories": {
-      "preamp": "Preamp",
-      "monitors": "Studio Monitors",
-      "microphones": "Microphones",
-      "headphones": "Headphones",
-      "controlMix": "Control and Mix"
+      "preamp": "المضخم الأولي",
+      "monitors": "شاشات المراقبة و التحكم",
+      "microphones": "الميكروفونات",
+      "headphones": "السماعات ",
+      "controlMix": "التحكم والخلط"
     },
     "ui": {
       "categoryLabel": "التصنيف",

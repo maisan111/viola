@@ -1,10 +1,10 @@
 ﻿{
   "nav": {
-    "home": "HOME",
-    "about": "ABOUT",
-    "services": "SERVICES",
-    "equipment": "EQUIPMENT",
-    "contact": "CONTACT"
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "equipment": "Equipment",
+    "contact": "Contact"
   },
   "hero": {
     "scroll": "Scroll",
@@ -152,7 +152,7 @@
     },
     "cta": {
       "titlePart1": "Ready To",
-      "titlePart2": "Record",
+      "titlePart2": "Record?",
       "desc": "Begin your journey toward sonic excellence.",
       "btn": "Start Your Session"
     }

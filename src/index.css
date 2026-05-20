@@ -3,23 +3,6 @@
 @tailwind utilities;
 
 @font-face {
-  font-family: "Nicholas";
-  src: url("/fonts/Nicholas.ttf") format("truetype");
-
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Roman_SD";
-  src: url("/fonts/Roman_SD.ttf") format("truetype");
-
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
   font-family: "Computerist";
   src: url("/fonts/Computerist.ttf") format("truetype");
 
@@ -28,9 +11,11 @@
   font-display: swap;
 }
 
+
+
 @font-face {
-  font-family: "Restweek";
-  src: url("/fonts/Restweek.ttf") format("truetype");
+  font-family: "adobe_arabic";
+  src: url("/fonts/adobe_arabic.ttf") format("truetype");
 
   font-weight: normal;
   font-style: normal;
@@ -40,32 +25,13 @@
 
 
 
-.shimmer-text {
-  position: relative;
-  overflow: hidden;
+
+@font-face {
+  font-family: "Camel";
+  src: url("/fonts/Camel.otf") format("truetype");
+
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
 }
 
-.shimmer-text::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 90%;
-  height: 100%;
-  background: linear-gradient(
-    120deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.65) 50%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  transform: skewX(-25deg) translateX(-100%);
-  animation: shimmer 2.5s infinite;
-  pointer-events: none;
-  mix-blend-mode: screen;
-}
-
-@keyframes shimmer {
-  100% {
-    transform: skewX(-25deg) translateX(200%);
-  }
-}

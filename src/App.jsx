@@ -77,7 +77,6 @@ function App() {
     <Router>
       <div className="relative w-full min-h-screen bg-[#f0f0f0]">
         
-        {/* الموقع يظهر مباشرة */}
         <Header />
 
         <Routes>
@@ -90,7 +89,6 @@ function App() {
 
         <Footer />
 
-        {/* اللودر فوق الموقع */}
         {showLoader && (
           <StudioLoader onLoadingComplete={() => setShowLoader(false)} />
         )}
