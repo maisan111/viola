@@ -257,7 +257,7 @@ const About = () => {
                     <h2 className={`text-lg sm:text-xl lg:text-2xl font-light uppercase tracking-wide text-[#2C2C2C] group-hover:text-[#C19A6B] transition-colors duration-500 ${headingFont}`}>
                       {value.title}
                     </h2>
-                    <p className={`text-[#726e6a] font-light ${bodyFont} ${isRtl ? 'text-[20px] sm:text-[24px] leading-[1.8]' : 'text-[15px] sm:text-[17px] leading-[1.8]'}`}>
+                    <p className={`text-[#726e6a] font-light ${bodyFont} ${isRtl ? 'text-[20px] sm:text-[24px] leading-[1.8] pl-2' : 'text-[15px] sm:text-[17px] leading-[1.8]'}`}>
                       {value.desc}
                     </p>
                   </div>

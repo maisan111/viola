@@ -104,7 +104,7 @@ const HorizontalScroll = () => {
   });
 
   return (
-    <section ref={targetRef} className="relative h-[550vh] bg-[#FDFCFB] py-10">
+    <section ref={targetRef} className="relative h-[560vh] bg-[#FDFCFB] py-10">
       <div className="sticky top-0 flex h-screen items-center overflow-hidden">
         {/* Progress Bar */}
         <div className="absolute top-0 left-0 w-full h-[1px] bg-[#EAE7E4] z-50">
