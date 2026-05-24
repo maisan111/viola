@@ -142,7 +142,7 @@ const HeroSection = ({ heroRef, heroOpacity, heroScale, heroY }) => {
             >
               <a
                 href={slide.ctaLink}
-                className={`group relative flex items-center justify-center w-full lg:w-56 h-12  bg-[#DEB479] text-black text-sm font-semibold uppercase overflow-hidden transition-all duration-300 hover:shadow-[0_0_30px_rgba(222,180,121,0.5)] ${isRtl ? 'tracking-normal font-adobe_arabic text-[26px]' : 'tracking-widest font-Imprima'}`}
+                className={`group relative flex items-center justify-center w-full lg:w-56 h-12  bg-[#DEB479] text-black  font-semibold uppercase overflow-hidden transition-all duration-300 hover:shadow-[0_0_30px_rgba(222,180,121,0.5)] ${isRtl ? 'tracking-normal font-adobe_arabic text-[26px]' : 'tracking-widest font-Imprima text-sm'}`}
               >
                 <div className={`absolute inset-0 bg-[#C19A6B] transform ${isRtl ? 'translate-x-full' : '-translate-x-full'} group-hover:translate-x-0 transition-transform duration-500 ease-out`} />
                 <span className="relative z-10">{slide.cta}</span>
@@ -150,7 +150,7 @@ const HeroSection = ({ heroRef, heroOpacity, heroScale, heroY }) => {
 
               <a
                 href={slide.secondaryLink}
-                className={`flex items-center justify-center w-full lg:w-56 h-12 border border-white/20 text-[#d8d6d6] text-sm font-semibold uppercase hover:bg-white hover:text-black transition-all duration-300 ${isRtl ? 'tracking-normal font-adobe_arabic text-[26px]' : 'tracking-widest font-Imprima'}`}
+                className={`flex items-center justify-center w-full lg:w-56 h-12 border border-white/20 text-[#d8d6d6] font-semibold uppercase hover:bg-white hover:text-black transition-all duration-300 ${isRtl ? 'tracking-normal font-adobe_arabic text-[26px]' : 'tracking-widest font-Imprima text-sm'}`}
               >
                 {slide.secondaryCta}
               </a>
