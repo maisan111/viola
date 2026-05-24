@@ -111,7 +111,7 @@ const Header = () => {
           <X size={40} strokeWidth={1} />
         </button>
         
-        <div className="absolute top-24 md:top-16 left-1/2 -translate-x-1/2 z-30 w-auto">
+        <div className="absolute top-16 md:top-16 left-1/2 -translate-x-1/2 z-30 w-auto">
           <img
             src="images/logo-white.png"
             alt="Logo"
@@ -124,7 +124,7 @@ const Header = () => {
             key={link.key}
             to={link.path}
             onClick={() => setIsMenuOpen(false)}
-            className={`text-white/65 text-3xl font-light tracking-[0.2em] hover:text-[#DEB479] transition-all relative z-10 ${isRtl ? 'font-Camel ' : 'font-Hind_Guntur'} `}
+            className={`text-white/65 text-3xl font-light tracking-widest hover:text-[#DEB479] transition-all relative z-10 ${isRtl ? 'font-Camel ' : 'font-Hind_Guntur'} `}
           >
             {link.name}
           </NavLink>

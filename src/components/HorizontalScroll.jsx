@@ -157,7 +157,7 @@ const ServiceCard = ({ service, index, total, scrollYProgress }) => {
         {String(index + 1).padStart(2, "0")}
       </div>
 
-      <div className="relative flex flex-col lg:flex-row items-center w-full max-w-[1400px] gap-10 lg:gap-20">
+      <div className="relative flex flex-col lg:flex-row items-center w-full max-w-[1400px] gap-10 lg:gap-20  py-5">
         {/* Left Side: Image */}
         <div className="relative w-full lg:w-[55%] overflow-hidden group">
           <div className="relative aspect-[4/3] md:aspect-[16/10] overflow-hidden bg-[#EAE7E4]">

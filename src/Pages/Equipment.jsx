@@ -471,7 +471,7 @@ const ModernPreampShowcase = () => {
 
           <div className="lg:hidden relative">
             <div
-              className="flex items-center justify-between px-6 py-4 cursor-pointer bg-white"
+              className="flex items-center justify-between px-6 pb-4 pt-7 cursor-pointer bg-white"
               onClick={() => setIsDropdownOpen(!isDropdownOpen)}
             >
               <span className="text-[#A1A1AA] text-xs font-bold uppercase tracking-widest">

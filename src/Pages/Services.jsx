@@ -1,4 +1,3 @@
-
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useTranslation } from "react-i18next";
@@ -55,7 +54,7 @@ const Hero = ({ headingFont, bodyFont, isRtl }) => {
         <div className="absolute inset-0 bg-gradient-to-r from-[#1A1A1A]/70 to-transparent rtl:bg-gradient-to-l rtl:from-[#1A1A1A]/70 rtl:to-transparent" />
       </motion.div>
 
-      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-16 top-32">
+      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-16 top-[90px]">
         <motion.div
           initial="hidden"
           animate="show"
@@ -101,7 +100,7 @@ const Hero = ({ headingFont, bodyFont, isRtl }) => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5, duration: 1 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2"
+        className="absolute bottom-14 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2"
       >
         <span
           className={`text-[9px] uppercase text-[#AAA] ${headingFont} ${isRtl ? "tracking-normal" : "tracking-[0.4em]"}`}

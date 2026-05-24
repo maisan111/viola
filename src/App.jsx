@@ -1,4 +1,3 @@
-
 // import React, { useState } from "react";
 // import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 // import Header from "./components/Header";
@@ -14,7 +13,7 @@
 //   const [isSiteReady, setIsSiteReady] = useState(false);
 
 //   return (
-    
+
 //     <Router>
 //       <div className="relative w-full min-h-screen bg-[#f0f0f0]">
 //         <LuxuryLoader onLoadingComplete={() => setIsSiteReady(true)} />
@@ -51,13 +50,10 @@
 //        <Footer />
 //     </Router>
 
-   
 //   );
 // }
 
 // export default App;
-
-
 
 import React, { useState } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
@@ -69,16 +65,15 @@ import Contact from "./Pages/Contact";
 import Equipment from "./Pages/Equipment";
 import StudioLoader from "./components/LuxuryLoader";
 import Footer from "./components/Footer";
-
+import ScrollToTop from "./components/ScrollToTop"; 
 function App() {
   const [showLoader, setShowLoader] = useState(true);
 
   return (
     <Router>
       <div className="relative w-full min-h-screen bg-[#f0f0f0]">
-        
         <Header />
-
+        <ScrollToTop />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
