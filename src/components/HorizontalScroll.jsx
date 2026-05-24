@@ -150,14 +150,14 @@ const ServiceCard = ({ service, index, total, scrollYProgress }) => {
   return (
     <div
       ref={cardRef}
-      className="relative h-screen w-[95vw] md:w-[90vw] lg:w-[85vw] flex-shrink-0 flex items-center justify-center px-6 md:px-16 lg:px-24 py-14"
+      className="relative h-screen w-[95vw] md:w-[90vw] lg:w-[85vw] flex-shrink-0 flex items-center justify-center px-6 md:px-16 lg:px-24 py-12"
     >
       {/* Background Index Number */}
       <div className="absolute top-12 right-12 md:top-16 md:right-24 rtl:right-auto rtl:left-12 md:rtl:left-24 text-[120px] md:text-[180px] font-light text-[#EAE7E4] leading-none select-none pointer-events-none font-Poppins opacity-60">
         {String(index + 1).padStart(2, "0")}
       </div>
 
-      <div className="relative flex flex-col lg:flex-row items-center w-full max-w-[1450px] gap-10 lg:gap-20 my-2 py-5 px-2">
+      <div className="relative flex flex-col lg:flex-row items-center w-full max-w-[1450px] gap-10 lg:gap-20 my-2  px-2">
         {/* Left Side: Image */}
         <div className="relative w-full lg:w-[55%] overflow-hidden group">
           <div className="relative aspect-[4/3] md:aspect-[16/10] overflow-hidden bg-[#EAE7E4]">
@@ -225,7 +225,7 @@ const ServiceCard = ({ service, index, total, scrollYProgress }) => {
           {/* Features */}
           <div className="w-full mb-10 md:mb-12">
             <div className="h-[1px] w-full bg-[#EAE7E4] mb-6" />
-            <div className="grid grid-cols-1 gap-4">
+            <div className="grid grid-cols-1 gap-2">
               {service.features.map((feat, idx) => (
                 <motion.div
                   key={idx}
@@ -233,7 +233,7 @@ const ServiceCard = ({ service, index, total, scrollYProgress }) => {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: 0.3 + idx * 0.08 }}
-                  className="flex items-center gap-4 group/feature cursor-default"
+                  className="flex items-center gap-2 group/feature cursor-default"
                 >
                   <div className="relative flex items-center justify-center w-6 h-6 flex-shrink-0">
                     <div className="absolute w-1.5 h-1.5 rounded-full bg-[#DEB479] transition-all duration-300 group-hover/feature:scale-0" />
