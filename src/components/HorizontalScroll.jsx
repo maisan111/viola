@@ -160,7 +160,7 @@ const ServiceCard = ({ service, index, total, scrollYProgress }) => {
       <div className="relative flex flex-col lg:flex-row items-center w-full max-w-[1450px] gap-10 lg:gap-20 my-2  px-2">
         {/* Left Side: Image */}
         <div className="relative w-full lg:w-[55%] overflow-hidden group">
-          <div className="relative aspect-[4/3] md:aspect-[16/10] overflow-hidden bg-[#EAE7E4]">
+          <div className="relative aspect-[5/3] md:aspect-[16/10] overflow-hidden bg-[#EAE7E4]">
             <motion.img
               style={{ y: imageY }}
               src={service.image}
@@ -206,7 +206,7 @@ const ServiceCard = ({ service, index, total, scrollYProgress }) => {
             <h2 className={` font-light text-[#1A1A1A] leading-[1.1] "${isRtl ? 'font-Camel text-[48px] md:text-[60px] ' : 'font-Hind_Guntur text-4xl md:text-5xl lg:text-6xl'}`}>
               {firstWord}
             </h2>
-            <h2 className={`font-semibold text-[#DEB479] leading-[1.1] ${isRtl ? 'font-Camel text-[48px] md:text-[60px] ' : 'font-Hind_Guntur text-4xl md:text-5xl lg:text-6xl'} mt-1`}>
+            <h2 className={`font-semibold text-[#DEB479] leading-[1.1] ${isRtl ? 'font-Camel text-[45px] md:text-[60px] ' : 'font-Hind_Guntur text-[34px] md:text-5xl lg:text-6xl'} mt-1`}>
               {remainingWords}
             </h2>
           </motion.div>
@@ -217,7 +217,7 @@ const ServiceCard = ({ service, index, total, scrollYProgress }) => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className={`text-[#6B6661] font-light leading-relaxed mb-8 md:mb-10 max-w-lg text-left rtl:text-right ${isRtl ? 'font-adobe_arabic text-[21px] md:text-[24px]' : 'font-Imprima text-lg md:text-xl'}`}
+            className={`text-[#6B6661] font-light leading-relaxed mb-5 md:mb-10 max-w-2xl text-left rtl:text-right ${isRtl ? 'font-adobe_arabic text-[21px] md:text-[24px]' : 'font-Imprima text-lg md:text-xl'}`}
           >
             {service.desc}
           </motion.p>
@@ -239,7 +239,7 @@ const ServiceCard = ({ service, index, total, scrollYProgress }) => {
                     <div className="absolute w-1.5 h-1.5 rounded-full bg-[#DEB479] transition-all duration-300 group-hover/feature:scale-0" />
                     <ArrowUpRight className="w-3.5 h-3.5 text-[#DEB479] opacity-0 -translate-x-1 translate-y-1 rtl:translate-x-1 transition-all duration-300 group-hover/feature:opacity-100 group-hover/feature:translate-x-0 group-hover/feature:translate-y-0 rtl:group-hover/feature:rotate-[-90deg]" />
                   </div>
-                  <span className={`uppercase tracking-[0.15em] text-[#1A1A1A] font-medium transition-colors duration-300 group-hover/feature:text-[#DEB479] text-left rtl:text-right ${isRtl ? 'font-adobe_arabic text-[19px] md:text-[20px]' : 'font-Imprima text-[13px] '}`}>
+                  <span className={`tracking-[0.1em] text-[#1A1A1A] font-medium transition-colors duration-300 group-hover/feature:text-[#DEB479] text-left rtl:text-right ${isRtl ? 'font-adobe_arabic text-[19px] md:text-[20px]' : 'font-Imprima text-[13px] '}`}>
                     {feat}
                   </span>
                 </motion.div>
