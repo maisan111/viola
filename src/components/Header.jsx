@@ -25,7 +25,7 @@ const Header = () => {
 
   const whatsappLink = "https://wa.me/936950505058";
   
-  const linkBaseClass = `tracking-[0.3em] uppercase transition-all duration-500 font-bold rotate-180 [writing-mode:vertical-lr] ${isRtl ? ' font-Camel text-[16px]' : ' font-Hind_Guntur text-[11px]'}`;
+  const linkBaseClass = `tracking-[0.3em] uppercase transition-all duration-500 font-bold rotate-180 [writing-mode:vertical-lr] ${isRtl ? ' font-Camel text-[18px]' : ' font-Hind_Guntur text-[11px]'}`;
   const linkActiveClass = "text-[#DEB479]";
   const linkInactiveClass = "text-gray-400 hover:text-black";
 
@@ -91,7 +91,7 @@ const Header = () => {
       </div>
 
       <div
-        className={`fixed inset-0 bg-black z-[200] flex flex-col items-center justify-center gap-8 transition-all duration-700 ${
+        className={`fixed inset-0 bg-black z-[200] flex flex-col items-center justify-center gap-8 transition-all duration-700 pt-24 ${
           isMenuOpen ? "opacity-100" : "opacity-0 pointer-events-none"
         }`}
         style={{

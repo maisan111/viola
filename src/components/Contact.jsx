@@ -56,7 +56,7 @@ export default function Contact() {
                 <p className="font-semibold text-white">{t("contact.info.phoneLabel", "Phone")}</p>
                 <a
                   href="tel:+963950505058"
-                  className="text-[#DEB479] hover:text-white transition-colors"
+                  className="text-[#DEB479] hover:text-white transition-colors inline-block [direction:ltr]"
                 >
                   +963 950 505 058
                 </a>

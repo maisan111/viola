@@ -44,7 +44,7 @@ const Footer = () => {
               alt="Martini Viola Logo"
               className="h-48 w-auto object-contain mb-2 -ms-[73px]"
             />
-            <p className={`text-gray-600 max-w-lg lg:max-w-sm ${bodyFont} ${isRtl ? 'text-[22px] mr-4 leading-relaxed tracking-normal' : 'ml-4 text-[18px] leading-relaxed tracking-[0.1em]'}`}>
+            <p className={`text-gray-600 max-w-lg lg:max-w-sm ${bodyFont} ${isRtl ? 'text-[24px] mr-4 leading-relaxed tracking-normal' : 'ml-4 text-[18px] leading-relaxed tracking-wider'}`}>
               {t("footer.aboutText", "Premium Sound Studio. Elevating audio recording, intellectual production, and artistic vision to a global scale.")}
             </p>
           </div>
@@ -75,7 +75,7 @@ const Footer = () => {
                 <Phone size={20} className="text-[#DEB479] shrink-0" />
                 <a
                   href="tel:+963950505058"
-                  className="hover:text-black transition-colors"
+                  className="hover:text-black transition-colors [direction:ltr]"
                 >
                    +963 950 505 058
                 </a>
@@ -126,7 +126,7 @@ const Footer = () => {
         <div className="mt-16 md:mt-20 pt-8 border-t border-gray-100 flex sm:flex-row justify-center items-center gap-4 text-center sm:text-left">
           <p className={`text-gray-400 ${bodyFont} ${isRtl ? 'text-[14px] tracking-normal' : 'text-[12px] tracking-[0.2em] uppercase'}`}>
             &copy; {currentYear}{" "}
-            <span className={`text-black font-bold ${headingFont}`}>MARTINI VIOLA</span>. {t("footer.rights", "All Rights Reserved.")}
+            <span className={`text-black font-bold ${headingFont}`}><span className="font-Computerist"> MARTINI VI<span className="font-Hind_Guntur">O</span>LA</span></span>. {t("footer.rights", "All Rights Reserved.")}
           </p>
         </div>
       </div>

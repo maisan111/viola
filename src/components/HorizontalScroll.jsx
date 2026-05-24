@@ -150,14 +150,14 @@ const ServiceCard = ({ service, index, total, scrollYProgress }) => {
   return (
     <div
       ref={cardRef}
-      className="relative h-screen w-[95vw] md:w-[90vw] lg:w-[85vw] flex-shrink-0 flex items-center justify-center px-6 md:px-16 lg:px-24 py-12"
+      className="relative h-screen w-[95vw] md:w-[90vw] lg:w-[85vw] flex-shrink-0 flex items-center justify-center px-6 md:px-16 lg:px-24 py-14"
     >
       {/* Background Index Number */}
       <div className="absolute top-12 right-12 md:top-16 md:right-24 rtl:right-auto rtl:left-12 md:rtl:left-24 text-[120px] md:text-[180px] font-light text-[#EAE7E4] leading-none select-none pointer-events-none font-Poppins opacity-60">
         {String(index + 1).padStart(2, "0")}
       </div>
 
-      <div className="relative flex flex-col lg:flex-row items-center w-full max-w-[1400px] gap-10 lg:gap-20  py-5">
+      <div className="relative flex flex-col lg:flex-row items-center w-full max-w-[1450px] gap-10 lg:gap-20 my-2 py-5 px-2">
         {/* Left Side: Image */}
         <div className="relative w-full lg:w-[55%] overflow-hidden group">
           <div className="relative aspect-[4/3] md:aspect-[16/10] overflow-hidden bg-[#EAE7E4]">

@@ -72,7 +72,7 @@ const Contact = () => {
                     <h4 className={` tracking-[0.3em] uppercase text-gray-400 font-bold mb-1 ${isRtl ? 'font-Camel text-[15px]' : 'font-Hind_Guntur text-[10px]'}`}>
                       {detail.label}
                     </h4>
-                    <p className={`text-lg text-gray-800 font-medium font-sans ${isRtl ? 'font-adobe_arabic' : 'font-Imprima'}`}>
+                    <p className={`text-lg text-gray-800 font-medium font-sans [direction:ltr] ${isRtl ? 'font-adobe_arabic' : 'font-Imprima'}`}>
                       {detail.value}
                     </p>
                     <p className={` text-gray-400 font-light ${isRtl ? 'font-adobe_arabic text-[17px]' : 'font-Imprima text-sm'}`}>
