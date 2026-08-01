@@ -17,15 +17,15 @@ export default function Contact() {
           backgroundImage: 'url("/images/13.png")',
         }}
       />
-
-      <div className="absolute inset-0 bg-black/20" />
-      <div className="absolute inset-0 bg-gradient-to-br from-[#DEB479]/20 via-black/40 to-[#0b0a09]/80" />
+ 
+      <div className="absolute inset-0 bg-[#19152E]/20" />
+      <div className="absolute inset-0 bg-gradient-to-br from-[#19152E] via-black/40 to-[#19152E]/90" />
 
       <div className="relative mx-auto max-w-[1350px] px-6 py-24 lg:py-28">
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-20">
           
           {/* Left Column */}
-          <div className="border border-white/10 bg-white/10 p-10 shadow-2xl shadow-black/20 backdrop-blur-lg text-white">
+          <div className=" bg-white/10 p-10 shadow-2xl shadow-black/20 backdrop-blur-md text-white rounded-xl">
             <span className={`uppercase text-[#DEB479] block ${bodyFont} ${isRtl ? 'tracking-normal text-[23px]' : 'tracking-[0.4em] text-sm'}`}>
               {t("contact.left.pretitle", "Contact Us")}
             </span>
@@ -65,7 +65,7 @@ export default function Contact() {
           </div>
 
           {/* Right Column (Form Box) */}
-          <div className="border border-white/10 bg-black/50 p-10 shadow-2xl shadow-black/30 backdrop-blur-lg text-white">
+          <div className=" bg-black/50 p-10 shadow-2xl shadow-black/30 backdrop-blur-lg text-white rounded-xl">
             <div className="space-y-4">
               <p className={`text-sm uppercase text-[#DEB479] ${bodyFont} ${isRtl ?  'tracking-normal text-[23px]' : 'tracking-[0.4em] text-sm'}`}>
                 {t("contact.right.pretitle", "Send a message")}
@@ -118,7 +118,7 @@ export default function Contact() {
 
               <button
                 type="submit"
-                className={`inline-flex items-center justify-center bg-[#DEB479] px-8 py-3  font-semibold uppercase text-black transition-all duration-300 hover:bg-[#f1c777] ${bodyFont} ${isRtl ? 'tracking-normal text-[17px]' : 'tracking-[0.25em] text-sm'}`}
+                className={`inline-flex items-center justify-center bg-[#DEB479] px-8 py-3 rounded-md  font-semibold uppercase text-black transition-all duration-300 hover:bg-[#f1c777] ${bodyFont} ${isRtl ? 'tracking-normal text-[17px]' : 'tracking-[0.25em] text-sm'}`}
               >
                 {t("contact.form.submitBtn", "Send request")}
               </button>
@@ -130,3 +130,6 @@ export default function Contact() {
     </section>
   );
 }
+
+
+

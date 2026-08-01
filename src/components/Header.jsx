@@ -25,20 +25,20 @@ const Header = () => {
 
   const whatsappLink = "https://wa.me/936950505058";
   
-  const linkBaseClass = `tracking-[0.3em] uppercase transition-all duration-500 font-bold rotate-180 [writing-mode:vertical-lr] ${isRtl ? ' font-Camel text-[18px]' : ' font-Hind_Guntur text-[11px]'}`;
-  const linkActiveClass = "text-[#DEB479]";
-  const linkInactiveClass = "text-gray-400 hover:text-black";
+  const linkBaseClass = `tracking-[0.3em] uppercase transition-all duration-500 font-bold rotate-180 [writing-mode:vertical-lr] ${isRtl ? ' font-Camel text-[18px]' : ' font-Hind_Guntur text-[13px]'}`;
+  const linkActiveClass = "text-[#e39528]/70";
+  const linkInactiveClass = "text-[#19152E]/80 hover:text-[#e39528]/70";
 
   const clipPathOpen = "circle(150% at 100% 100%)";
   const clipPathClosed = isRtl ? "circle(0% at 0% 100%)" : "circle(0% at 100% 100%)";
 
   return (
     <>
-      <aside className="hidden lg:flex fixed start-0 top-0 h-screen w-20 xl:w-24 bg-white border-e border-gray-100 flex-col justify-between items-center py-10 z-[100]">
+      <aside className="hidden lg:flex fixed start-0 top-0 h-screen w-20 xl:w-24 bg-[#ECE5D5]  flex-col justify-between items-center py-10 z-[40]">
         
         <button
           onClick={toggleLanguage}
-          className="text-[10px] tracking-[0.3em] uppercase font-bold text-gray-400 hover:text-[#DEB479] transition-colors rotate-180 [writing-mode:vertical-lr]"
+          className="text-[12px] tracking-[0.3em] uppercase font-bold text-[#19152E]/80 hover:text-[#e39528]/70 transition-colors rotate-180 [writing-mode:vertical-lr]"
         >
           {isRtl ? "EN" : "ar"}
         </button>
@@ -62,22 +62,22 @@ const Header = () => {
             href={whatsappLink}
             target="_blank"
             rel="noreferrer"
-            className="text-gray-400 hover:text-[#DEB479] transition-colors"
+            className="text-[#19152E]/80 hover:text-[#DEB479] transition-colors"
           >
-            <MessageCircle size={20} />
+            <MessageCircle size={25} />
           </a>
           <div
             className="space-y-1.5 cursor-pointer group"
             onClick={() => setIsMenuOpen(true)}
           >
-            <div className="w-5 h-[2px] bg-gray-400 group-hover:w-8 transition-all"></div>
-            <div className="w-8 h-[2px] bg-gray-400"></div>
-            <div className="w-5 h-[2px] bg-gray-400 group-hover:w-8 transition-all"></div>
+            <div className="w-5 h-[2px] bg-[#19152E]/80 group-hover:w-8 transition-all"></div>
+            <div className="w-8 h-[2px] bg-[#19152E]/80"></div>
+            <div className="w-5 h-[2px] bg-[#19152E]/80 group-hover:w-8 transition-all"></div>
           </div>
         </div>
       </aside>
 
-      <div className="lg:hidden fixed top-0 start-0 w-full p-6 flex justify-between items-center bg-white/80 backdrop-blur-md z-[100] border-b border-gray-100">
+      <div className="lg:hidden fixed top-0 start-0 w-full p-6 flex justify-between items-center bg-[#ECE5D5] backdrop-blur-md z-[50]">
         <button onClick={() => setIsMenuOpen(true)} className="text-black">
           <Menu size={28} />
         </button>
@@ -111,11 +111,11 @@ const Header = () => {
           <X size={40} strokeWidth={1} />
         </button>
         
-        <div className="absolute top-16 md:top-16 left-1/2 -translate-x-1/2 z-30 w-auto">
+        <div className="absolute top-32 md:top-24 left-1/2 -translate-x-1/2 z-30 w-[300px]">
           <img
-            src="images/logo-white.png"
+            src="images/viola-2.png"
             alt="Logo"
-            className="h-40 md:h-44 w-auto object-contain opacity-90"
+            className="h-44 md:h-44 w-[300px] object-contain "
           />
         </div>
 
@@ -124,7 +124,7 @@ const Header = () => {
             key={link.key}
             to={link.path}
             onClick={() => setIsMenuOpen(false)}
-            className={`text-white/65 text-3xl font-light tracking-widest hover:text-[#DEB479] transition-all relative z-10 ${isRtl ? 'font-Camel ' : 'font-Hind_Guntur'} `}
+            className={`text-[#ECE5D5] text-3xl font-light tracking-widest hover:text-[#e39528]/80 transition-all relative z-10 ${isRtl ? 'font-Camel ' : 'font-Hind_Guntur'} `}
           >
             {link.name}
           </NavLink>

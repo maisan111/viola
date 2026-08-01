@@ -3,7 +3,7 @@
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { ArrowUpRight, ArrowDownRight, ShieldCheck } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 const HorizontalScroll = () => {
   const { t, i18n } = useTranslation();
@@ -104,13 +104,13 @@ const HorizontalScroll = () => {
   });
 
   return (
-    <section ref={targetRef} className="relative h-[560vh] bg-[#FDFCFB] py-10">
+    <section ref={targetRef} className="relative h-[560vh] bg-[#ECE5D5] py-10">
       <div className="sticky top-0 flex h-screen items-center overflow-hidden">
         {/* Progress Bar */}
-        <div className="absolute top-0 left-0 w-full h-[1px] bg-[#EAE7E4] z-50">
+        <div className="absolute top-0 left-0 w-full h-[1px] bg-[#D5CDB8] z-50">
           <motion.div
             style={{ scaleX: scrollYProgress }}
-            className={`h-full bg-[#DEB479] ${isRtl ? "origin-right" : "origin-left"}`}
+            className={`h-full bg-[#C4A882] ${isRtl ? "origin-right" : "origin-left"}`}
           />
         </div>
 
@@ -134,9 +134,9 @@ const HorizontalScroll = () => {
 };
 
 const ServiceCard = ({ service, index, total, scrollYProgress }) => {
-  const { t , i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const cardRef = useRef(null);
- const isRtl = i18n.language.startsWith("ar");
+  const isRtl = i18n.language.startsWith("ar");
   const imageY = useTransform(
     scrollYProgress,
     [index / total, (index + 1) / total],
@@ -153,26 +153,26 @@ const ServiceCard = ({ service, index, total, scrollYProgress }) => {
       className="relative h-screen w-[95vw] md:w-[90vw] lg:w-[85vw] flex-shrink-0 flex items-center justify-center px-6 md:px-16 lg:px-24 py-12"
     >
       {/* Background Index Number */}
-      <div className="absolute top-12 right-12 md:top-16 md:right-24 rtl:right-auto rtl:left-12 md:rtl:left-24 text-[120px] md:text-[180px] font-light text-[#EAE7E4] leading-none select-none pointer-events-none font-Poppins opacity-60">
+      <div className="absolute top-12 right-12 md:top-16 md:right-24 rtl:right-auto rtl:left-12 md:rtl:left-24 text-[120px] md:text-[180px] font-light text-[#6B6380] leading-none select-none pointer-events-none font-Poppins opacity-50">
         {String(index + 1).padStart(2, "0")}
       </div>
 
-      <div className="relative flex flex-col lg:flex-row items-center w-full max-w-[1450px] gap-10 lg:gap-20 my-2  px-2">
+      <div className="relative flex flex-col lg:flex-row items-center w-full max-w-[1450px] gap-10 lg:gap-20 my-2 px-2">
         {/* Left Side: Image */}
         <div className="relative w-full lg:w-[55%] overflow-hidden group">
-          <div className="relative aspect-[5/3] md:aspect-[16/10] overflow-hidden bg-[#EAE7E4]">
+          <div className="relative aspect-[5/3] md:aspect-[16/10] overflow-hidden bg-[#D5CDB8]">
             <motion.img
               style={{ y: imageY }}
               src={service.image}
               alt={service.title}
-              className="absolute inset-0 w-full h-[115%] object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
+              className="absolute inset-0 w-full h-[115%] object-cover transition-transform duration-1000 ease-out group-hover:scale-105 "
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#1A1A1A]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#19152E]/70 to-transparent " />
           </div>
 
           {/* Floating detail tag */}
-          <div className="absolute -bottom-1 -right-2 md:bottom-6 md:-right-3 rtl:right-auto rtl:-left-2 md:rtl:left-6 bg-[#FDFCFB] border border-[#EAE7E4] px-4 py-2 md:px-6 md:py-3 shadow-sm">
-            <span className="text-[10px] md:text-[11px] font-bold uppercase tracking-[0.25em] text-[#1A1A1A]">
+          <div className="absolute -bottom-1 -right-2 md:bottom-6 md:-right-3 rtl:right-auto rtl:-left-2 md:rtl:left-6 bg-[#ECE5D5] border border-[#D5CDB8] px-4 py-2 md:px-6 md:py-3 shadow-sm">
+            <span className="text-[10px] md:text-[11px] font-bold uppercase tracking-[0.25em] text-[#19152E]">
               {String(index + 1).padStart(2, "0")} /{" "}
               {String(total).padStart(2, "0")}
             </span>
@@ -180,7 +180,7 @@ const ServiceCard = ({ service, index, total, scrollYProgress }) => {
         </div>
 
         {/* Right Side: Content */}
-        <div className="w-full lg:w-[45%] flex flex-col items-start rtl:items-flex-start relative z-10">
+        <div className="w-full lg:w-[45%] flex flex-col items-start rtl:items-start relative z-10">
           {/* Section Label */}
           <motion.div
             initial={{ opacity: 0, x: 20 }}
@@ -189,10 +189,10 @@ const ServiceCard = ({ service, index, total, scrollYProgress }) => {
             transition={{ duration: 0.6, ease: "easeOut" }}
             className="flex items-center gap-4 mb-6 md:mb-8"
           >
-            <span className={`text-[#DEB479]  font-bold uppercase tracking-[0.4em] ${isRtl ? 'text-[16px]' : 'text-[11px]'}`}>
+            <span className={`text-[#6B6380] font-bold uppercase tracking-[0.4em] ${isRtl ? 'text-[16px]' : 'text-[11px]'}`}>
               {t("studioServices.label", "Boutique Services")}
             </span>
-            <div className="h-[1px] w-12 md:w-16 bg-[#DEB479]/60" />
+            <div className="h-[1px] w-12 md:w-16 bg-[#8B7355]/60" />
           </motion.div>
 
           {/* Title */}
@@ -203,10 +203,10 @@ const ServiceCard = ({ service, index, total, scrollYProgress }) => {
             transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
             className="mb-6 md:mb-8 text-left rtl:text-right w-full"
           >
-            <h2 className={` font-light text-[#1A1A1A] leading-[1.1] "${isRtl ? 'font-Camel text-[48px] md:text-[60px] ' : 'font-Hind_Guntur text-4xl md:text-5xl lg:text-6xl'}`}>
+            <h2 className={`font-light text-[#19152E] leading-[1.1] ${isRtl ? 'font-Camel text-[48px] md:text-[60px]' : 'font-Hind_Guntur text-4xl md:text-5xl lg:text-6xl'}`}>
               {firstWord}
             </h2>
-            <h2 className={`font-semibold text-[#DEB479] leading-[1.1] ${isRtl ? 'font-Camel text-[45px] md:text-[60px] ' : 'font-Hind_Guntur text-[34px] md:text-5xl lg:text-6xl'} mt-1`}>
+            <h2 className={`font-semibold text-[#6B6380] leading-[1.1] ${isRtl ? 'font-Camel text-[45px] md:text-[60px]' : 'font-Hind_Guntur text-[34px] md:text-5xl lg:text-6xl'} mt-1`}>
               {remainingWords}
             </h2>
           </motion.div>
@@ -217,14 +217,14 @@ const ServiceCard = ({ service, index, total, scrollYProgress }) => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className={`text-[#6B6661] font-light leading-relaxed mb-5 md:mb-10 max-w-2xl text-left rtl:text-right ${isRtl ? 'font-adobe_arabic text-[21px] md:text-[24px]' : 'font-Imprima text-lg md:text-xl'}`}
+            className={`text-[#4A4558] font-light leading-relaxed mb-5 md:mb-10 max-w-2xl text-left rtl:text-right ${isRtl ? 'font-adobe_arabic text-[21px] md:text-[24px]' : 'font-Imprima text-lg md:text-xl'}`}
           >
             {service.desc}
           </motion.p>
 
           {/* Features */}
           <div className="w-full mb-10 md:mb-12">
-            <div className="h-[1px] w-full bg-[#EAE7E4] mb-6" />
+            <div className="h-[1px] w-full bg-[#D5CDB8] mb-6" />
             <div className="grid grid-cols-1 gap-2">
               {service.features.map((feat, idx) => (
                 <motion.div
@@ -236,10 +236,10 @@ const ServiceCard = ({ service, index, total, scrollYProgress }) => {
                   className="flex items-center gap-2 group/feature cursor-default"
                 >
                   <div className="relative flex items-center justify-center w-6 h-6 flex-shrink-0">
-                    <div className="absolute w-1.5 h-1.5 rounded-full bg-[#DEB479] transition-all duration-300 group-hover/feature:scale-0" />
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#DEB479] opacity-0 -translate-x-1 translate-y-1 rtl:translate-x-1 transition-all duration-300 group-hover/feature:opacity-100 group-hover/feature:translate-x-0 group-hover/feature:translate-y-0 rtl:group-hover/feature:rotate-[-90deg]" />
+                    <div className="absolute w-1.5 h-1.5 rounded-full bg-[#6B6380] transition-all duration-300 group-hover/feature:scale-0" />
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#6B6380] opacity-0 -translate-x-1 translate-y-1 rtl:translate-x-1 transition-all duration-300 group-hover/feature:opacity-100 group-hover/feature:translate-x-0 group-hover/feature:translate-y-0 rtl:group-hover/feature:rotate-[-90deg]" />
                   </div>
-                  <span className={`tracking-[0.1em] text-[#1A1A1A] font-medium transition-colors duration-300 group-hover/feature:text-[#DEB479] text-left rtl:text-right ${isRtl ? 'font-adobe_arabic text-[19px] md:text-[20px]' : 'font-Imprima text-[13px] '}`}>
+                  <span className={`tracking-[0.1em] text-[#19152E] font-medium transition-colors duration-300 group-hover/feature:text-[#8B7355] text-left rtl:text-right ${isRtl ? 'font-adobe_arabic text-[19px] md:text-[20px]' : 'font-Imprima text-[13px]'}`}>
                     {feat}
                   </span>
                 </motion.div>
@@ -249,7 +249,7 @@ const ServiceCard = ({ service, index, total, scrollYProgress }) => {
         </div>
 
         {/* Decorative Vertical Line */}
-        <div className="hidden xl:block absolute -left-8 rtl:left-auto rtl:-right-8 top-1/2 -translate-y-1/2 h-48 w-[1px] bg-gradient-to-b from-transparent via-[#DEB479]/20 to-transparent" />
+        <div className="hidden xl:block absolute -left-8 rtl:left-auto rtl:-right-8 top-1/2 -translate-y-1/2 h-48 w-[1px] bg-gradient-to-b from-transparent via-[#8B7355]/20 to-transparent" />
       </div>
     </div>
   );

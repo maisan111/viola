@@ -1,4 +1,6 @@
 
+
+
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
@@ -437,33 +439,32 @@ const ModernPreampShowcase = () => {
   const activeCategoryLabel = categories.find((c) => c.id === activeCategory)?.label || activeCategory;
 
   return (
-    <div className="bg-[#DEB479] min-h-screen w-full flex items-center justify-center overflow-auto font-sans text-white pt-[64px] lg:pt-0">
+   
+    <div className=" min-h-screen w-full flex items-center justify-center overflow-auto font-sans text-[#ECE5D5] pt-[64px] lg:pt-0">
       <div className="w-full h-full flex flex-col lg:pl-24 lg:rtl:pl-0 lg:rtl:pr-24">
-        <div className="w-full bg-white border-b border-gray-100 sticky top-0 z-20 font-sans">
+        {/* ---------- Category Navigation ---------- */}
+        <div className="w-full bg-[#19152E] backdrop-blur-md  sticky top-0 z-20 font-sans">
           <div className="hidden lg:block">
             <div className="max-w-full overflow-x-auto no-scrollbar">
-              <div className="flex items-center justify-center py-4 space-x-12 rtl:space-x-reverse">
+              <div className="flex items-center justify-center py-5 space-x-14 rtl:space-x-reverse">
                 {categories.map((cat) => (
-                  <h2
+                  <motion.h2
                     key={cat.id}
                     onClick={() => {
                       setActiveCategory(cat.id);
                       setActiveIndex(0);
                     }}
-                    className={`py-2 font-bold text-[17px] uppercase tracking-widest cursor-pointer whitespace-nowrap transition-all duration-300 relative ${isRtl ? 'text-[18px] font-Camel' : 'text-xs font-Hind_Guntur'}   ${
+                    whileHover={{ y: -1 }}
+                    whileTap={{ scale: 0.97 }}
+                    className={`py-2 font-semibold text-[17px] uppercase tracking-[0.25em] cursor-pointer whitespace-nowrap transition-colors duration-300 relative ${isRtl ? 'text-[18px] font-Camel' : 'text-[11px] font-Hind_Guntur'} ${
                       activeCategory === cat.id
-                        ? "text-[#DEB479]"
-                        : "text-[#A1A1AA] hover:text-[#DEB479]/70"
+                        ? "text-[#E3C08D]"
+                        : "text-[#ECE5D5]/45 hover:text-[#ECE5D5]/80"
                     }`}
                   >
                     {cat.label}
-                    {activeCategory === cat.id && (
-                      <motion.div
-                        layoutId="activeTab"
-                        className="absolute -bottom-1 left-0 right-0 h-0.5 bg-[#DEB479]"
-                      />
-                    )}
-                  </h2>
+         
+                  </motion.h2>
                 ))}
               </div>
             </div>
@@ -471,18 +472,18 @@ const ModernPreampShowcase = () => {
 
           <div className="lg:hidden relative">
             <div
-              className="flex items-center justify-between px-6 pb-4 pt-7 cursor-pointer bg-white"
+              className="flex items-center justify-between px-6 pb-4 pt-7 cursor-pointer bg-[#19152E]"
               onClick={() => setIsDropdownOpen(!isDropdownOpen)}
             >
-              <span className="text-[#A1A1AA] text-xs font-bold uppercase tracking-widest">
+              <span className="text-[#ECE5D5]/45 text-[11px] font-semibold uppercase tracking-[0.25em]">
                 {t("studioGear.ui.categoryLabel", "Category")}
               </span>
               <div className="flex items-center gap-2">
-                <span className="font-bold text-[16px] uppercase tracking-widest text-[#DEB479]">
+                <span className="font-semibold text-[15px] uppercase tracking-[0.2em] text-[#E3C08D]">
                   {activeCategoryLabel}
                 </span>
-                <motion.div animate={{ rotate: isDropdownOpen ? 180 : 0 }}>
-                  <ChevronRight className="w-5 h-5 text-[#DEB479] transform rotate-90" />
+                <motion.div animate={{ rotate: isDropdownOpen ? 180 : 0 }} transition={{ duration: 0.25 }}>
+                  <ChevronRight className="w-4 h-4 text-[#E3C08D] transform rotate-90" />
                 </motion.div>
               </div>
             </div>
@@ -490,10 +491,11 @@ const ModernPreampShowcase = () => {
             <AnimatePresence>
               {isDropdownOpen && (
                 <motion.div
-                  initial={{ opacity: 0, y: -10 }}
+                  initial={{ opacity: 0, y: -8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  className="absolute top-full left-0 w-full bg-white shadow-xl border-t border-gray-50 z-50"
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.2, ease: "easeOut" }}
+                  className="absolute top-full left-0 w-full bg-[#19152E] shadow-2xl border-t border-[#ECE5D5]/10 z-50"
                 >
                   <div className="flex flex-col py-2">
                     {categories.map((cat) => (
@@ -504,10 +506,10 @@ const ModernPreampShowcase = () => {
                           setActiveIndex(0);
                           setIsDropdownOpen(false);
                         }}
-                        className={`px-8 py-4 text-sm font-bold uppercase tracking-widest transition-colors cursor-pointer text-left rtl:text-right ${
+                        className={`px-8 py-4 text-[13px] font-semibold uppercase tracking-[0.2em] transition-colors cursor-pointer text-left rtl:text-right ${
                           activeCategory === cat.id
-                            ? "bg-[#DEB479]/10 text-[#DEB479]"
-                            : "text-zinc-500 active:bg-gray-50"
+                            ? "bg-[#E3C08D]/10 text-[#E3C08D]"
+                            : "text-[#ECE5D5]/50 active:bg-[#ECE5D5]/5"
                         }`}
                       >
                         {cat.label}
@@ -520,106 +522,132 @@ const ModernPreampShowcase = () => {
           </div>
         </div>
 
-        <div className="flex-[4] flex border-b border-white/5 min-h-[58vh] lg:min-h-[62vh]">
-          {filteredGear.map((item, index) => (
-            <motion.div
-              key={item.id}
-              onClick={() => setActiveIndex(index)}
-              animate={{ width: activeIndex === index ? "85%" : "15%" }}
-              className="relative cursor-pointer overflow-hidden border-r border-white/5 transition-all duration-500 ease-in-out group"
-            >
-              <img
-                src={item.image}
-                alt={item.title}
-                className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ${
-                  activeIndex === index
-                    ? "opacity-90 scale-105"
-                    : "blur-sm grayscale bg-black/20 opacity-30 group-hover:opacity-50"
-                }`}
-              />
-              <div className="absolute inset-0 bg-black/30" />
-              <div className="absolute inset-0 flex flex-col justify-end p-3">
-                {activeIndex === index ? (
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="max-w-md text-left rtl:text-right"
-                  >
-                    <h2 className="text-3xl lg:text-4xl font-bold tracking-normal leading-none mb-7">
-                      {item.title}
-                    </h2>
-                  </motion.div>
-                ) : (
-                  <div className="h-full flex items-center justify-center">
-                    <span
-                      className="font-bold text-lg tracking-[0.3em] vertical-text transform rotate-180 opacity-95 uppercase"
-                      style={{ writingMode: "vertical-rl" }}
+        {/* ---------- Channel-Strip Gallery ---------- */}
+        <div className="flex-[4] flex border-b border-[#ECE5D5]/5 min-h-[58vh] lg:min-h-[62vh] bg-[#120E22]">
+          {filteredGear.map((item, index) => {
+            const isActive = activeIndex === index;
+            return (
+              <motion.div
+                key={item.id}
+                onClick={() => setActiveIndex(index)}
+                animate={{ width: isActive ? "85%" : "15%" }}
+                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                className="relative cursor-pointer overflow-hidden border-r border-[#ECE5D5]/20 group "
+              >
+       
+                <motion.img
+                  src={item.image}
+                  alt={item.title}
+                  animate={{
+                    scale: isActive ? 1.04 : 1,
+                    opacity: isActive ? 1 : 0.35,
+                    filter: isActive ? "blur(0px) grayscale(0)" : "blur(2px) grayscale(0.7)",
+                  }}
+                  transition={{ duration: 0.6, ease: "easeOut" }}
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+                <div
+                  className="absolute inset-0 transition-opacity duration-500"
+                  style={{
+                    background: isActive
+                      ? "linear-gradient(to top, rgba(18,14,34,0.92) 0%, rgba(18,14,34,0.25) 55%, rgba(18,14,34,0.15) 100%)"
+                      : "rgba(18,14,34,0.8)",
+                  }}
+                />
+                <div className="absolute inset-0 flex flex-col justify-end p-4 lg:p-5">
+                  {isActive ? (
+                    <motion.div
+                      initial={{ opacity: 0, y: 16 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.45, delay: 0.1 }}
+                      className="max-w-md text-left"
                     >
-                      {item.brand}
-                    </span>
-                  </div>
-                )}
-              </div>
-            </motion.div>
-          ))}
+                      <span className="block text-[12px] font-semibold uppercase tracking-[0.3em] text-[#E3C08D] mb-3">
+                        {item.brand}
+                      </span>
+                      <h2 className="font-serif text-3xl lg:text-[2.6rem] font-semibold mb-10 tracking-tight leading-[1.05] text-[#ECE5D5]">
+                        {item.title}
+                      </h2>
+                    </motion.div>
+                  ) : (
+                    <div className="h-full flex items-center justify-center">
+                      <span
+                        className="font-semibold text-[12px] tracking-[0.35em] transform rotate-180 text-[#ECE5D5]/85 group-hover:text-[#E3C08D] transition-colors duration-300 uppercase"
+                        style={{ writingMode: "vertical-rl" }}
+                      >
+                        {item.brand}
+                      </span>
+                    </div>
+                  )}
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
 
+        {/* ---------- Spec Panel ---------- */}
         {currentItem && (
-          <div className="flex-1 bg-white py-16 px-6 md:py-16 md:px-16 relative">
+          <div className="flex-1 bg-[#ECE5D5] py-14 px-6 md:py-16 md:px-16 relative">
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentItem.id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.4 }}
-                className="grid grid-cols-1 md:grid-cols-[2fr_1.2fr_1.5fr] gap-8 md:gap-12 h-full text-left rtl:text-right"
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.4, ease: "easeOut" }}
+                className="grid grid-cols-1 md:grid-cols-[2fr_1.2fr_1.5fr] gap-10 md:gap-14 h-full text-left rtl:text-right"
               >
-                <div className="space-y-6">
+                {/* Overview */}
+                <div className="space-y-5">
                   <div>
-                    <h4 className={`flex items-center gap-2 text-zinc-600  font-bold tracking-widest uppercase mb-4 lg:-ml-3 lg:rtl:-ml-0 lg:rtl:-mr-3 ${isRtl ? 'text-[18px] font-Camel' : 'text-xs font-Hind_Guntur'}`}>
-                      <Activity className="w-6 h-6 text-gray-500" />
+                    <h4 className={`flex items-center gap-2.5 text-[#19152E]/70 font-semibold tracking-[0.2em] uppercase mb-5 ${isRtl ? 'text-[18px] font-Camel' : 'text-[11px] font-Hind_Guntur'}`}>
+                      <Activity className="w-4 h-4 text-[#C9A876]" strokeWidth={2.25} />
                       {t("studioGear.ui.sectionOverview", "Overview & Character")}
                     </h4>
-                    <p className={` text-zinc-500 font-medium leading-relaxed ${isRtl ? 'text-[25px] font-adobe_arabic' : 'text-[15px] lg:text-[17px] font-Imprima'}`}>
+                    <p className={`text-[#19152E]/80 leading-relaxed ${isRtl ? 'text-[25px] font-adobe_arabic' : 'text-[15px] lg:text-[16.5px] font-Imprima'}`}>
                       {currentItem.overview}
                     </p>
-                    <p className={`mt-4 text-zinc-500 ${isRtl ? 'text-[22px] font-adobe_arabic' : 'text-[14px] lg:text-[16px] font-Imprima'}`}>
+                    <p className={`mt-5 pl-4 border-l-2 border-[#C9A876] text-[#19152E]/60  ${isRtl ? 'text-[22px] font-adobe_arabic border-l-0 border-r-2 pl-0 pr-4' : 'text-[14px] lg:text-[15px] font-Imprima'}`}>
                       "{currentItem.soundCharacter}"
                     </p>
                   </div>
                 </div>
 
+                {/* Features */}
                 <div className="space-y-4">
-                  <h4 className={`flex items-center gap-2 text-zinc-600  font-bold tracking-widest uppercase mb-4 lg:-ml-3 lg:rtl:-ml-0 lg:rtl:-mr-3 ${isRtl ? 'text-[18px] font-Camel' : 'text-xs font-Hind_Guntur'}`}>
-                    <ListChecks className="w-6 h-6 text-gray-500" />
+                  <h4 className={`flex items-center gap-2.5 text-[#19152E]/70 font-semibold tracking-[0.2em] uppercase mb-5 ${isRtl ? 'text-[18px] font-Camel' : 'text-[11px] font-Hind_Guntur'}`}>
+                    <ListChecks className="w-4 h-4 text-[#C9A876]" strokeWidth={2.25} />
                     {t("studioGear.ui.sectionFeatures", "Key Features")}
                   </h4>
-                  <ul className="grid grid-cols-1 gap-2">
+                  <ul className="grid grid-cols-1 gap-3">
                     {currentItem.features.map((feature, i) => (
-                      <li
+                      <motion.li
                         key={i}
-                        className={`flex items-center gap-3  text-zinc-700 ${isRtl ? 'text-[22px] font-adobe_arabic' : 'text-sm font-Imprima'}`}
+                        initial={{ opacity: 0, x: isRtl ? 8 : -8 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.3, delay: 0.08 * i }}
+                        className={`flex items-center gap-3 text-[#19152E]/85 ${isRtl ? 'text-[22px] font-adobe_arabic' : 'text-[14px] font-Imprima'}`}
                       >
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#DEB479] flex-shrink-0" />
+                        <span className="w-3 h-[2px] bg-[#C9A876] flex-shrink-0" />
                         {feature}
-                      </li>
+                      </motion.li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="space-y-6">
-                  <h4 className={`flex items-center gap-2 text-zinc-500 font-bold tracking-widest uppercase mb-4 lg:-ml-3 lg:rtl:-ml-0 lg:rtl:-mr-3  ${isRtl ? 'text-[18px] font-Camel' : 'text-xs font-Hind_Guntur'}`}>
-                    <Zap className="w-6 h-6 text-gray-500" />
+                {/* Technical Specs */}
+                <div className="space-y-5">
+                  <h4 className={`flex items-center gap-2.5 text-[#19152E]/70 font-semibold tracking-[0.2em] uppercase mb-5 ${isRtl ? 'text-[18px] font-Camel' : 'text-[11px] font-Hind_Guntur'}`}>
+                    <Zap className="w-4 h-4 text-[#C9A876]" strokeWidth={2.25} />
                     {t("studioGear.ui.sectionSpecs", "Technical Specs")}
                   </h4>
-                  <div className="space-y-1">
+                  <div className="space-y-0">
                     {Object.entries(currentItem.specifications).map(([key, value]) => (
-                      <div key={key} className="grid grid-cols-2 pb-1 border-b border-gray-200">
-                        <span className={`text-zinc-500  capitalize ${isRtl ? 'text-[22px] font-adobe_arabic' : 'text-sm font-Imprima'}`}>
+                      <div key={key} className="grid grid-cols-2 py-2.5 border-b border-[#19152E]/10">
+                        <span className={`text-[#19152E]/55 font-medium capitalize ${isRtl ? 'text-[22px] font-adobe_arabic' : 'text-[13px] font-Imprima'}`}>
                           {t(`studioGear.specKeys.${key}`, key.replace(/([A-Z])/g, " $1"))}
                         </span>
-                        <span className={`text-zinc-400  text-left rtl:text-right ${isRtl ? 'text-[22px] font-adobe_arabic' : 'text-sm font-Imprima'}`}>
+                        <span className={`text-[#19152E]/90 font-medium text-left rtl:text-right ${isRtl ? 'text-[22px] font-adobe_arabic' : 'text-[13px] font-Imprima'}`}>
                           {value.toString()}
                         </span>
                       </div>
