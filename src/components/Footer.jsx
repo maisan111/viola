@@ -172,7 +172,7 @@ const Footer = () => {
       {/* Signature: oversized stroked wordmark, fills solid on hover */}
       <div className="group relative select-none border-t border-[#19152E]/10 py-1 ">
         <p
-          className={`whitespace-nowrap text-center font-Computerist leading-none text-[#19152E]/[0.09]`}
+          className={`whitespace-nowrap text-center font-Computerist leading-none  text-[#19152E]/[0.09]`}
           style={{ fontSize: "clamp(3.2rem, 13vw, 11rem)" }}
         >
           MARTINI VI<span className="font-Hind_Guntur">O</span>LA

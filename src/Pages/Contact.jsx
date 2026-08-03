@@ -213,7 +213,7 @@ const Contact = () => {
           <div className="lg:col-span-7 relative min-h-[450px] sm:min-h-[520px] lg:min-h-full w-full">
             {/* Back layer — deep navy card, slightly rotated, gives the map depth */}
             <div
-              className="absolute inset-0 bg-[#19152E] rounded-sm hidden sm:block"
+              className="absolute inset-0 bg-[#19152E] rounded-sm  sm:block"
               style={{ transform: "rotate(-1.4deg) scale(0.99)" }}
               aria-hidden="true"
             />

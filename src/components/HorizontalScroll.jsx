@@ -153,7 +153,7 @@ const ServiceCard = ({ service, index, total, scrollYProgress }) => {
       className="relative h-screen w-[95vw] md:w-[90vw] lg:w-[85vw] flex-shrink-0 flex items-center justify-center px-6 md:px-16 lg:px-24 py-12"
     >
       {/* Background Index Number */}
-      <div className="absolute top-12 right-12 md:top-16 md:right-24 rtl:right-auto rtl:left-12 md:rtl:left-24 text-[120px] md:text-[180px] font-light text-[#6B6380] leading-none select-none pointer-events-none font-Poppins opacity-50">
+      <div className="absolute top-1 right-12 md:top-16 md:right-24 rtl:right-auto rtl:left-12 md:rtl:left-24 text-[120px] md:text-[180px] font-light text-[#6B6380] leading-none select-none pointer-events-none font-Poppins opacity-50">
         {String(index + 1).padStart(2, "0")}
       </div>
 

@@ -111,7 +111,7 @@ const Header = () => {
           <X size={40} strokeWidth={1} />
         </button>
         
-        <div className="absolute top-32 md:top-24 left-1/2 -translate-x-1/2 z-30 w-[300px]">
+        <div className="absolute top-24 md:top-32 left-1/2 -translate-x-1/2 z-30 w-[300px]">
           <img
             src="images/viola-2.png"
             alt="Logo"

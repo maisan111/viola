@@ -206,7 +206,7 @@ const HeroSection = ({ heroRef, heroOpacity, heroScale, heroY }) => {
             {/* CTAs */}
             <motion.div
               variants={FADE_UP}
-              className="flex  gap-4 w-full sm:w-auto"
+              className="flex  gap-4 w-full sm:w-auto mb-6"
             >
               {/* Primary CTA */}
               <a
@@ -227,7 +227,7 @@ const HeroSection = ({ heroRef, heroOpacity, heroScale, heroY }) => {
               {/* Secondary CTA */}
               <a
                 href={slide.secondaryLink}
-                className={`group flex items-center justify-center rounded-md w-full sm:w-auto sm:min-w-[14rem] h-12 md:h-14 px-8 border border-[#ECE5D5]/25 text-[#ECE5D5]/90 font-semibold uppercase transition-all duration-400 hover:bg-[#ECE5D5]/10 hover:border-[#ECE5D5]/50 hover:text-[#ECE5D5] ${
+                className={`group flex items-center justify-center rounded-md w-full sm:w-auto sm:min-w-[13rem] h-12 md:h-14 px-7 border border-[#ECE5D5]/25 text-[#ECE5D5]/90 font-semibold uppercase transition-all duration-400 hover:bg-[#ECE5D5]/10 hover:border-[#ECE5D5]/50 hover:text-[#ECE5D5] ${
                   isRtl
                     ? "tracking-normal font-adobe_arabic text-[20px] md:text-[23px]"
                     : "tracking-[0.2em] font-Imprima text-[12px] md:text-[15px]"
