@@ -40,13 +40,13 @@ const EqualizerMark = ({ isRtl }) => {
 const Contact = () => {
   const { t, i18n } = useTranslation();
   const isRtl = i18n.language?.startsWith("ar");
-  const whatsappLink = "https://wa.me/963950505058";
+  const whatsappLink = "https://wa.me/963940014001";
 
   const contactDetails = [
     {
       icon: <Phone size={19} strokeWidth={1.75} />,
       label: t("contactSection.details.phone.label", "Call Us"),
-      value: "+963 950 505 058",
+      value: "+963 940 014 001",
       subValue: t("contactSection.details.phone.subValue", "Sun-Thu from 11am to 6pm"),
     },
     {
