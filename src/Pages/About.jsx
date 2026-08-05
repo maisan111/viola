@@ -300,7 +300,7 @@ const About = () => {
             }}
           />
           {/* Cinematic darkening stack */}
-          <div className="absolute inset-0 bg-[#19152E]/60" />
+          <div className="absolute inset-0 bg-[#19152E]/40" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#19152E]/70 via-transparent to-[#19152E]/85" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#19152E]/50 via-transparent to-[#19152E]/50" />
         </motion.div>
@@ -375,8 +375,8 @@ const About = () => {
                 >
                   <div
                     className="relative h-full p-8 sm:p-10 rounded-2xl overflow-hidden
-                    backdrop-blur-xl
-                     bg-gradient-to-br from-[#19152E]/10 via-[#1F1A38]/10 to-[#19152E]/30
+                    backdrop-blur-lg
+                     bg-gradient-to-br from-[#686674] via-[#1F1A38]/10 to-[#2b2b2d]
                      border border-[#ECE5D5]/[0.08]
                      shadow-[0_1px_0_0_rgba(236,229,213,0.04)_inset]
                      transition-all duration-700 ease-out

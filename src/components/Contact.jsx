@@ -58,7 +58,7 @@ export default function Contact() {
                   href="tel:+963950505058"
                   className="text-[#DEB479] hover:text-white transition-colors inline-block [direction:ltr]"
                 >
-                  +963 950 505 058
+                  +963 940 014 001
                 </a>
               </div>
             </div>
