@@ -107,7 +107,13 @@
     },
     "contactInfo": {
       "location": "Damascus, Syria"
-    }
+    },
+      "marquee": {
+    "studio": "PREMIUM SOUND STUDIO",
+    "recording": "AUDIO RECORDING",
+    "production": "INTELLECTUAL PRODUCTION",
+    "vision": "ARTISTIC VISION"
+  }
   },
  "studioAbout": {
     "hero": {

@@ -1,28 +1,27 @@
 
-import React, { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import React, { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function LuxuryAbout() {
-  const sectionRef = useRef(null);
   const { t, i18n } = useTranslation();
-  const isRtl = i18n.language.startsWith("ar");
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
+  const language = i18n.resolvedLanguage || i18n.language || "en";
+  const isRtl = language.startsWith("ar");
 
-  const bgTextX = useTransform(
-    scrollYProgress,
-    [0, 1],
-    isRtl ? ["0%", "20%"] : ["0%", "-20%"]
+  // ─────────────────────────────────────────────
+  // Content
+  // ─────────────────────────────────────────────
+
+  const headlineLead = t("about.titlePart1", "The Art of");
+
+  const headlineHighlight = t(
+    "about.titlePart2",
+    "Pure Sound"
   );
-
-  const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "-15%"]);
-  const imageScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.08, 1, 1.02]);
-  const contentY = useTransform(scrollYProgress, [0, 1], ["8%", "-4%"]);
-  const overlayOpacity = useTransform(scrollYProgress, [0, 0.5], [0.3, 0]);
 
   const features = [
     t("about.features.premium", "Premium Acoustics"),
@@ -31,317 +30,674 @@ export default function LuxuryAbout() {
     t("about.features.distribution", "Global Distribution"),
   ];
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.12,
-        delayChildren: 0.15,
-      },
-    },
-  };
+  // ─────────────────────────────────────────────
+  // References
+  // ─────────────────────────────────────────────
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 28 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.7,
-        ease: [0.22, 1, 0.36, 1],
-      },
-    },
-  };
+  const sectionRef = useRef(null);
+  const imageContainerRef = useRef(null);
+  const imageRef = useRef(null);
 
-  const threadBars = [
-    0.35, 0.62, 0.45, 0.8, 0.5, 0.9, 0.4, 0.7, 0.55, 0.85, 0.42, 0.65,
-  ];
+  const labelRef = useRef(null);
+  const headlineRef = useRef(null);
+  const bodyRef = useRef(null);
+
+  const featuresRef = useRef(null);
+  const lineRef = useRef(null);
+  const ctaRef = useRef(null);
+
+  const letterboxTopRef = useRef(null);
+  const letterboxBottomRef = useRef(null);
+
+  // ─────────────────────────────────────────────
+  // GSAP — Cinematic Reveal
+  // ─────────────────────────────────────────────
+
+  useEffect(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add(
+      "(prefers-reduced-motion: no-preference)",
+      () => {
+        const ctx = gsap.context(() => {
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top 80%",
+              end: "bottom 60%",
+              toggleActions: "play none none none",
+            },
+          });
+
+          // 01 — Cinematic letterbox opening
+
+          tl.fromTo(
+            letterboxTopRef.current,
+            {
+              scaleY: 1,
+            },
+            {
+              scaleY: 0,
+              duration: 0.9,
+              ease: "power4.inOut",
+              transformOrigin: "top",
+            }
+          ).fromTo(
+            letterboxBottomRef.current,
+            {
+              scaleY: 1,
+            },
+            {
+              scaleY: 0,
+              duration: 0.9,
+              ease: "power4.inOut",
+              transformOrigin: "bottom",
+            },
+            "<"
+          );
+
+          // 02 — Section label reveal
+
+          tl.from(
+            labelRef.current,
+            {
+              y: 20,
+              opacity: 0,
+              duration: 0.8,
+              ease: "power3.out",
+            },
+            "-=0.5"
+          );
+
+          // 03 — Image mask reveal
+
+          tl.fromTo(
+            imageContainerRef.current,
+            {
+              clipPath: "inset(100% 0% 0% 0%)",
+            },
+            {
+              clipPath: "inset(0% 0% 0% 0%)",
+              duration: 1.2,
+              ease: "power4.inOut",
+            },
+            "-=0.4"
+          );
+
+          // 04 — Image parallax
+
+          gsap.fromTo(
+            imageRef.current,
+            {
+              yPercent: 0,
+            },
+            {
+              yPercent: -15,
+              ease: "none",
+              scrollTrigger: {
+                trigger: imageContainerRef.current,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 1,
+              },
+            }
+          );
+
+          // 05 — Headline word-by-word reveal
+
+          const words =
+            headlineRef.current?.querySelectorAll(".about-word");
+
+          if (words?.length) {
+            tl.from(
+              words,
+              {
+                y: 60,
+                opacity: 0,
+                rotateX: -40,
+                transformOrigin: "50% 100%",
+                duration: 1,
+                stagger: 0.05,
+                ease: "power3.out",
+              },
+              "-=0.8"
+            );
+          }
+
+          // 06 — Body paragraphs reveal
+
+          const paragraphs =
+            bodyRef.current?.querySelectorAll(".about-body-line");
+
+          if (paragraphs?.length) {
+            tl.from(
+              paragraphs,
+              {
+                y: 30,
+                opacity: 0,
+                duration: 0.9,
+                stagger: 0.12,
+                ease: "power3.out",
+              },
+              "-=0.6"
+            );
+          }
+
+          // 07 — Animated divider
+
+          tl.fromTo(
+            lineRef.current,
+            {
+              scaleX: 0,
+            },
+            {
+              scaleX: 1,
+              duration: 1,
+              ease: "power3.inOut",
+              transformOrigin: isRtl
+                ? "right center"
+                : "left center",
+            },
+            "-=0.6"
+          );
+
+          // 08 — Features reveal
+
+          const cells =
+            featuresRef.current?.querySelectorAll(
+              ".about-feature-cell"
+            );
+
+          if (cells?.length) {
+            tl.from(
+              cells,
+              {
+                y: 20,
+                opacity: 0,
+                duration: 0.6,
+                stagger: 0.08,
+                ease: "power3.out",
+              },
+              "-=0.4"
+            );
+          }
+
+          // 09 — CTA reveal
+
+          tl.from(
+            ctaRef.current,
+            {
+              y: 20,
+              opacity: 0,
+              duration: 0.7,
+              ease: "power3.out",
+            },
+            "-=0.3"
+          );
+        }, sectionRef);
+
+        return () => ctx.revert();
+      }
+    );
+
+    // Accessibility — Reduced motion
+
+    mm.add("(prefers-reduced-motion: reduce)", () => {
+      gsap.set(
+        [
+          letterboxTopRef.current,
+          letterboxBottomRef.current,
+        ],
+        {
+          scaleY: 0,
+        }
+      );
+    });
+
+    return () => mm.revert();
+  }, [language, isRtl]);
+
+  // ─────────────────────────────────────────────
+  // Render
+  // ─────────────────────────────────────────────
 
   return (
     <section
+      id="about"
       ref={sectionRef}
-      className="relative bg-[#ECE5D5] overflow-hidden"
-      style={{
-        paddingTop: "clamp(5.5rem, 11vw, 4rem)",
-        paddingBottom: "clamp(5.5rem, 11vw, 4rem)",
-      }}
+      dir={isRtl ? "rtl" : "ltr"}
+      className="
+        relative
+        overflow-hidden
+        bg-[#ECE5D5]
+        px-6
+        py-24
+        text-[#19152E]
+        md:px-12
+        lg:py-28
+      "
     >
-      {/* ── Ambient wash ── */}
+      {/* ── Cinematic Letterbox — Top ── */}
+
       <div
-        className="absolute inset-0 z-0 pointer-events-none"
+        ref={letterboxTopRef}
+        aria-hidden="true"
+        className="
+          pointer-events-none
+          absolute inset-x-0 top-0
+          z-20 h-10
+          origin-top scale-y-0
+          bg-[#19152E]
+          md:h-16
+        "
+      />
+
+      {/* ── Cinematic Letterbox — Bottom ── */}
+
+      <div
+        ref={letterboxBottomRef}
+        aria-hidden="true"
+        className="
+          pointer-events-none
+          absolute inset-x-0 bottom-0
+          z-20 h-10
+          origin-bottom scale-y-0
+          bg-[#19152E]
+          md:h-16
+        "
+      />
+
+      {/* ── Subtle Background Grid ── */}
+
+      <div
+        aria-hidden="true"
+        className="
+          pointer-events-none
+          absolute inset-0
+          opacity-[0.03]
+        "
         style={{
-          background:
-            "radial-gradient(60% 50% at 12% 10%, rgba(222,180,121,0.30), transparent 60%), radial-gradient(50% 45% at 92% 95%, rgba(25,21,46,0.2), transparent 65%)",
+          backgroundImage: `
+            linear-gradient(
+              to right,
+              #19152E 1px,
+              transparent 1px
+            ),
+            linear-gradient(
+              to bottom,
+              #19152E 1px,
+              transparent 1px
+            )
+          `,
+          backgroundSize: "80px 80px",
         }}
       />
 
-      {/* ── Scrolling background watermark ── */}
-      <motion.div
-        style={{ x: bgTextX }}
-        className="absolute top-[10%] md:top-[13%] start-0 whitespace-nowrap select-none pointer-events-none z-0"
-      >
-        <span
-          className="font-black text-[#19152E]/[0.04] tracking-tighter leading-none font-sans block"
-          style={{ fontSize: "clamp(7rem, 14vw, 16rem)" }}
+      {/* ── Main Container ── */}
+
+      <div className="relative mx-auto max-w-7xl">
+        <div
+          className="
+            grid grid-cols-1
+            items-start
+            gap-12
+            md:gap-16
+            lg:grid-cols-12
+            lg:gap-12
+          "
         >
-          Martini Viola &nbsp;•&nbsp; Martini Viola &nbsp;•&nbsp; Martini Viola
-        </span>
-      </motion.div>
+          {/* ══════════════════════════════════
+              IMAGE COLUMN
+          ══════════════════════════════════ */}
 
-      {/* subtle hairline top/bottom rules for editorial precision */}
-      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#19152E]/10 to-transparent z-0" />
-      <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#19152E]/10 to-transparent z-0" />
+          <div className="lg:col-span-5">
+            <div
+              ref={imageContainerRef}
+              className="
+                relative
+                aspect-[3/4]
+                overflow-hidden
+                bg-[#19152E]/5
+                md:aspect-[4/5]
+              "
+            >
+              {/* Parallax Image Wrapper */}
 
-      {/* ── Main content ── */}
-      <div
-        className="relative z-10 mx-auto px-6 sm:px-8 md:px-12 lg:px-20 "
-        style={{ maxWidth: "min(88rem, 95vw)" }}
-      >
-        <div className="grid lg:grid-cols-[1fr_auto_1fr] gap-14 lg:gap-0 items-center">
-          {/* ── Left: Image Composition ── */}
-          <motion.div
-            initial={{ opacity: 0, x: isRtl ? 50 : -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-            viewport={{ once: true, margin: "-80px" }}
-            className="relative lg:pe-10 xl:pe-14"
-          >
-            {/* Image frame with depth */}
-            <div className="relative overflow-hidden rounded-[2px] shadow-[0_40px_90px_-20px_rgba(25,21,46,0.35)] ring-1 ring-[#19152E]/[0.06] group">
-              {/* Parallax image container */}
-              <motion.div
-                style={{ y: imageY, scale: imageScale }}
-                className="relative will-change-transform"
+              <div
+                ref={imageRef}
+                className="
+                  absolute
+                  inset-x-0 top-0
+                  h-[120%] w-full
+                  will-change-transform
+                "
               >
                 <img
-                  src="images/m.jpg"
+                  src="/images/m.jpg"
                   alt="Martini Viola Studio"
-                  className="w-full object-cover object-center transition-[filter] duration-700 group-hover:brightness-[1.03]"
-                  style={{
-                    height: "clamp(24rem, 45vw, 44rem)",
-                    minHeight: "24rem",
-                  }}
+                  loading="lazy"
+                  decoding="async"
+                  className="
+                    block
+                    h-full w-full
+                    object-cover
+                    object-center
+                  "
                 />
-              </motion.div>
-
-              {/* Cinematic gradient overlay — grounds the image into the palette */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#19152E]/55 via-[#19152E]/0 to-[#19152E]/10 pointer-events-none" />
-              <motion.div
-                style={{ opacity: overlayOpacity }}
-                className="absolute inset-0 bg-[#DEB479]/20 pointer-events-none"
-              />
-
-              {/* Gold corner marks — a quiet framing device, echoed by the CTA hover color */}
-              <span className="absolute top-5 start-5 w-6 h-6 border-t-2 border-s-2 border-[#DEB479]/80 pointer-events-none" />
-              <span className="absolute bottom-5 end-5 w-6 h-6 border-b-2 border-e-2 border-[#DEB479]/80 pointer-events-none" />
+              </div>
             </div>
-
-            {/* Caption strip beneath the image */}
-            <div className="mt-5 flex items-center gap-3 px-1">
-              <span className="w-8 h-px bg-[#19152E]/25" />
-              <span
-                className={`uppercase text-[#19152E]/50 font-medium ${isRtl ? "font-adobe_arabic tracking-normal text-[13px]" : "font-Imprima tracking-[0.2em] text-[10px]"}`}
-              >
-                {t("about.pretitle", "Est. 2026 — Damascus")}
-              </span>
-            </div>
-          </motion.div>
-
-          {/* ── Center: signature sound-thread divider (desktop only) ── */}
-          <div
-            className="hidden lg:flex flex-col items-center justify-center self-stretch w-px relative"
-            aria-hidden="true"
-          >
-            <div className="absolute inset-y-8 w-px bg-gradient-to-b from-transparent via-[#19152E]/12 to-transparent" />
-       
           </div>
 
-          {/* ── Right: Content ── */}
-          <motion.div
-            style={{ y: contentY }}
-            className="lg:ps-10 xl:ps-14 will-change-transform"
+          {/* ══════════════════════════════════
+              CONTENT COLUMN
+          ══════════════════════════════════ */}
+
+          <div
+            className="
+              flex flex-col
+              justify-center
+              lg:col-span-7
+              lg:ps-8
+            "
           >
-            <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-60px" }}
+            {/* ── Section Label ── */}
+
+            <div
+              ref={labelRef}
+              className="mb-6 flex items-center gap-3"
             >
-              {/* Label */}
-              <motion.div variants={itemVariants} className="flex items-center gap-3 mb-7 md:mb-8">
-                <span
-                  className="flex items-end gap-[3px] h-4.5 shrink-0"
-                  aria-hidden="true"
-                >
-                  <motion.span
-                    animate={{ scaleY: [1, 0.5, 1] }}
-                    transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: 0 }}
-                    className="w-[2px] h-2 bg-[#DEB479]/50 rounded-full origin-bottom"
-                  />
-                  <motion.span
-                    animate={{ scaleY: [1, 0.6, 1] }}
-                    transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
-                    className="w-[3px] h-[16px] bg-[#DEB479] rounded-full origin-bottom"
-                  />
-                  <motion.span
-                    animate={{ scaleY: [1, 0.4, 1] }}
-                    transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
-                    className="w-[3px] h-2.5 bg-[#DEB479]/70 rounded-full origin-bottom"
-                  />
-                       <motion.span
-                    animate={{ scaleY: [1, 0.6, 1] }}
-                    transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
-                    className="w-[3px] h-[16px] bg-[#DEB479] rounded-full origin-bottom"
-                  />
-                </span>
-                <span
-                  className={`uppercase text-[#B8895F] font-bold ${isRtl ? "tracking-normal font-adobe_arabic text-[15px] md:text-[17px]" : "tracking-[0.25em] font-Imprima text-[10px] md:text-[11px]"}`}
-                >
-                  {t("about.pretitle", "Est. 2026 — Damascus")}
-                </span>
-              </motion.div>
+              <span
+                aria-hidden="true"
+                className="h-px w-8 bg-[#B8895F]"
+              />
 
-              {/* Heading */}
-              <motion.h2
-                variants={itemVariants}
-                className={`font-bold text-[#19152E] mb-7 md:mb-9 leading-[1.12] ${isRtl ? "font-Camel tracking-normal" : "tracking-tight font-Hind_Guntur"}`}
-                style={{ fontSize: "clamp(2.1rem, 4vw, 4.5rem)" }}
+              <span
+                className={`
+                  font-medium
+                  text-[#B8895F]
+                  ${
+                    isRtl
+                      ? "font-adobe_arabic text-[17px]"
+                      : "font-Imprima text-[11px] uppercase tracking-[0.2em]"
+                  }
+                `}
               >
-                {t("about.titlePart1", "The Art of")}{" "}
-                <span className="text-[#DEB479] relative inline-block">
-                  {t("about.titlePart2", "Pure Sound")}
-                  <svg
-                    className="absolute -bottom-1 left-0 w-full"
-                    height="4"
-                    viewBox="0 0 200 4"
-                    fill="none"
-                    preserveAspectRatio="none"
+                {t(
+                  "about.pretitle",
+                  "Est. 2026 — Damascus"
+                )}
+              </span>
+            </div>
+
+            {/* ── Headline ── */}
+
+            <h2
+              ref={headlineRef}
+              aria-label={`${headlineLead} ${headlineHighlight}`}
+              className="text-[#19152E]"
+              style={{
+                perspective: "1000px",
+              }}
+            >
+              {/* Headline — First Line */}
+
+              <span
+                aria-hidden="true"
+                className={`
+                  block
+                  overflow-hidden
+                  font-light
+                  leading-snug
+                  text-[#19152E]/60
+                  text-[clamp(1.15rem,2.2vw,1.5rem)]
+                  ${
+                    isRtl
+                      ? "font-adobe_arabic tracking-normal"
+                      : "font-Imprima tracking-tight"
+                  }
+                `}
+              >
+                {headlineLead
+                  .split(/\s+/)
+                  .map((word, index) => (
+                    <span
+                      key={index}
+                      className="about-word me-[0.25em] inline-block"
+                    >
+                      {word}
+                    </span>
+                  ))}
+              </span>
+
+              {/* Headline — Highlight */}
+
+              <span
+                aria-hidden="true"
+                className={`
+                  mt-4 block
+                  font-medium
+                  leading-[1.2]
+                  text-[#DEB479]
+                  text-[clamp(2rem,4.4vw,3.75rem)]
+                  ${
+                    isRtl
+                      ? "font-Camel tracking-normal"
+                      : "font-Hind_Guntur tracking-tight"
+                  }
+                `}
+              >
+                <span className="about-word inline-block">
+                  {headlineHighlight}
+                </span>
+              </span>
+            </h2>
+
+            {/* ── Body Content ── */}
+
+            <div
+              ref={bodyRef}
+              className="
+                mb-8 mt-10
+                max-w-2xl
+                space-y-6
+              "
+            >
+              <p
+                className={`
+                  about-body-line
+                  text-lg
+                  leading-relaxed
+                  text-[#19152E]/60
+                  md:text-xl
+                  ${
+                    isRtl
+                      ? "font-adobe_arabic font-normal"
+                      : "font-Imprima font-light"
+                  }
+                `}
+              >
+                {t(
+                  "about.desc1",
+                  "Where heritage meets modern engineering. We don't just record audio we capture the soul of every performance in its most authentic form."
+                )}
+              </p>
+
+              <p
+                className={`
+                  about-body-line
+                  text-lg
+                  leading-relaxed
+                  text-[#19152E]/60
+                  md:text-xl
+                  ${
+                    isRtl
+                      ? "font-adobe_arabic font-normal"
+                      : "font-Imprima font-light"
+                  }
+                `}
+              >
+                {t(
+                  "about.desc2",
+                  "From high-fidelity recording to global distribution, our studio provides a complete ecosystem for artists who refuse to compromise on quality."
+                )}
+              </p>
+            </div>
+
+            {/* ── Animated Divider ── */}
+
+            <div
+              ref={lineRef}
+              aria-hidden="true"
+              className="
+                h-px w-full
+                bg-[#19152E]/15
+              "
+            />
+
+            {/* ── Features Strip ── */}
+
+            <div
+              ref={featuresRef}
+              className="
+                grid grid-cols-2
+                gap-x-6 gap-y-8
+                pt-8
+                sm:grid-cols-4
+                sm:gap-x-0
+              "
+            >
+              {features.map((feature, index) => (
+                <div
+                  key={index}
+                  className={`
+                    about-feature-cell
+                    min-w-0
+                    ${
+                      index !== 0
+                        ? "sm:border-s sm:border-[#19152E]/15 sm:ps-4"
+                        : ""
+                    }
+                    ${
+                      index !== features.length - 1
+                        ? "sm:pe-4"
+                        : ""
+                    }
+                  `}
+                >
+                  {/* Feature Index */}
+
+                  <span
                     aria-hidden="true"
+                    className="
+                      block
+                      font-mono
+                      text-[10px]
+                      tracking-[0.2em]
+                      text-[#B8895F]
+                    "
                   >
-                    <motion.path
-                      d="M0 2 Q50 0, 100 2 T200 2"
-                      stroke="#DEB479"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      fill="none"
-                      initial={{ pathLength: 0, opacity: 0 }}
-                      whileInView={{ pathLength: 1, opacity: 0.4 }}
-                      transition={{ duration: 1.2, delay: 0.6, ease: "easeOut" }}
-                      viewport={{ once: true }}
-                    />
-                  </svg>
-                </span>
-              </motion.h2>
-
-              {/* Body Text */}
-              <motion.div variants={itemVariants} className="space-y-5 md:space-y-6 max-w-xl mb-10 md:mb-12">
-                <p
-                  className={`text-[#19152E]/70 leading-[1.75] ${isRtl ? "font-adobe_arabic font-normal" : "font-light font-Imprima"}`}
-                  style={{ fontSize: "clamp(0.9375rem, 1.1vw, 1.125rem)" }}
-                >
-                  {t(
-                    "about.desc1",
-                    "Where heritage meets modern engineering. We don't just record audio we capture the soul of every performance in its most authentic form."
-                  )}
-                </p>
-                <p
-                  className={`text-[#19152E]/70 leading-[1.75] ${isRtl ? "font-adobe_arabic font-normal" : "font-light font-Imprima"}`}
-                  style={{ fontSize: "clamp(0.9375rem, 1.1vw, 1.125rem)" }}
-                >
-                  {t(
-                    "about.desc2",
-                    "From high-fidelity recording to global distribution, our studio provides a complete ecosystem for artists who refuse to compromise on quality."
-                  )}
-                </p>
-              </motion.div>
-
-
-              {/* Features List */}
-              <motion.div
-                variants={containerVariants}
-                className="grid grid-cols-2 gap-x-6 gap-y-0 mb-12 md:mb-14 rounded-sm overflow-hidden ring-1 ring-[#19152E]/[0.07] bg-[#19152E]/[0.02]"
-              >
-                {features.map((item, i) => (
-                  <motion.div
-                    key={item}
-                    variants={itemVariants}
-                    className={`flex items-center gap-3 group/item px-4 py-4 md:py-5 transition-colors duration-300 hover:bg-[#19152E]/[0.04] ${
-                      i % 2 === 0 && !isRtl ? "border-e border-[#19152E]/[0.07]" : ""
-                    } ${i % 2 === 1 && isRtl ? "border-e border-[#19152E]/[0.07]" : ""} ${
-                      i < 2 ? "border-b border-[#19152E]/[0.07]" : ""
-                    }`}
-                  >
-                    <span
-                      className="flex items-end gap-[2px] h-3 shrink-0"
-                      aria-hidden="true"
-                    >
-                      <motion.span
-                        animate={{ scaleY: [1, 0.5, 1] }}
-                        transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut", delay: i * 0.2 }}
-                        className="w-[3px] h-2 bg-[#DEB479] rounded-full origin-bottom"
-                      />
-                      <motion.span
-                        animate={{ scaleY: [1, 0.6, 1] }}
-                        transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut", delay: i * 0.2 + 0.2 }}
-                        className="w-[4px] h-[14px] bg-[#DEB479]/50 rounded-full origin-bottom"
-                      />
-                       <motion.span
-                        animate={{ scaleY: [1, 0.5, 1] }}
-                        transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut", delay: i * 0.2 }}
-                        className="w-[3px] h-2 bg-[#DEB479] rounded-full origin-bottom"
-                      />
-                    </span>
-                    <span
-                      className={`uppercase text-[#19152E]/80 font-medium transition-colors duration-300 group-hover/item:text-[#19152E] ${isRtl ? "font-adobe_arabic tracking-normal text-[18px]" : "tracking-wider font-Imprima text-[13px]"}`}
-                    >
-                      {item}
-                    </span>
-                  </motion.div>
-                ))}
-              </motion.div>
-
-              {/* CTA Button */}
-              <motion.div variants={itemVariants}>
-                <motion.a
-                  href="/About"
-                  whileHover={{ scale: 1.02, y: -1 }}
-                  whileTap={{ scale: 0.98 }}
-                  className={`group inline-flex items-center gap-4 px-10 py-4 bg-[#19152E] text-[#ECE5D5] uppercase font-bold rounded-lg shadow-[0_14px_36px_-10px_rgba(25,21,46,0.45)] hover:bg-gradient-to-r hover:from-[#DEB479] hover:to-[#B8895F] hover:text-[#19152E] hover:shadow-[0_20px_60px_-8px_rgba(222,180,121,0.45)] transition-all duration-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#19152E] ${isRtl ? "font-adobe_arabic tracking-normal text-[16px]" : "font-Imprima tracking-[0.2em] text-[13px]"}`}
-                >
-                  <span>{t("about.cta", "Read More")}</span>
-                  <span className="relative w-4 h-4 overflow-hidden">
-                    <svg
-                      className={`w-4 h-4 absolute transition-transform duration-300 ${isRtl ? "group-hover:-translate-x-5 rotate-180" : "group-hover:translate-x-5"}`}
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M17 8l4 4m0 0l-4 4m4-4H3"
-                      />
-                    </svg>
-                    <svg
-                      className={`w-4 h-4 absolute transition-transform duration-300 ${isRtl ? "-translate-x-5 group-hover:translate-x-0 rotate-180" : "translate-x-5 group-hover:translate-x-0"}`}
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M17 8l4 4m0 0l-4 4m4-4H3"
-                      />
-                    </svg>
+                    {String(index + 1).padStart(2, "0")}
                   </span>
-                </motion.a>
-              </motion.div>
-            </motion.div>
-          </motion.div>
+
+                  {/* Feature Name */}
+
+                  <span
+                    className={`
+                      mt-2 block
+                      text-lg
+                      leading-snug
+                      text-[#19152E]
+                      ${
+                        isRtl
+                          ? "font-adobe_arabic"
+                          : "font-Hind_Guntur"
+                      }
+                    `}
+                  >
+                    {feature}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            {/* ── CTA ── */}
+
+            <div ref={ctaRef} className="mt-12">
+              <a
+                href="/About"
+                className={`
+                  group
+                  relative
+                  inline-flex
+                  items-center
+                  gap-6
+                  overflow-hidden
+                  border-b
+                  border-[#19152E]/30
+                  pb-3
+                  text-[#19152E]
+                  transition-colors
+                  duration-300
+                  hover:text-[#B8895F]
+                  focus-visible:outline
+                  focus-visible:outline-2
+                  focus-visible:outline-offset-4
+                  focus-visible:outline-[#B8895F]
+                  ${
+                    isRtl
+                      ? "font-adobe_arabic text-[18px]"
+                      : "font-Imprima text-[13px] uppercase tracking-[0.2em]"
+                  }
+                `}
+              >
+                <span>
+                  {t("about.cta", "Read More")}
+                </span>
+
+                <svg
+                  aria-hidden="true"
+                  className={`
+                    h-5 w-5
+                    transition-transform
+                    duration-500
+                    ${
+                      isRtl
+                        ? "rotate-180 group-hover:-translate-x-1"
+                        : "group-hover:translate-x-1"
+                    }
+                  `}
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1.5}
+                    d="M3 12h17m-7-7 7 7-7 7"
+                  />
+                </svg>
+
+                {/* Animated Underline */}
+
+                <span
+                  aria-hidden="true"
+                  className="
+                    absolute
+                    inset-x-0 bottom-0
+                    h-px
+                    origin-left
+                    scale-x-0
+                    bg-[#B8895F]
+                    transition-transform
+                    duration-500
+                    group-hover:scale-x-100
+                    rtl:origin-right
+                  "
+                />
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>

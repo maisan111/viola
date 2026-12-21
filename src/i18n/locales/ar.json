@@ -107,7 +107,13 @@
     },
     "contactInfo": {
       "location": "دمشق، سوريا"
-    }
+    },
+     "marquee": {
+    "studio": "استوديو صوتي متكامل",
+    "recording": "التسجيل الصوتي",
+    "production": "الإنتاج الفكري",
+    "vision": "الرؤية الفنية"
+  }
   },
  "studioAbout": {
     "hero": {
@@ -420,5 +426,11 @@
         "subValue": "دمشق، جرمانا"
       }
     }
+  },
+   "marquee": {
+    "studio": "استوديو صوتي متكامل",
+    "recording": "التسجيل الصوتي",
+    "production": "الإنتاج الفكري",
+    "vision": "الرؤية الفنية"
   }
 }
